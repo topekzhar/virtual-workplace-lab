@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Workplace Lab</title>
+<style>
+:root{--navy:#17365d;--blue:#285b91;--light:#edf3fa;--white:#fff;--ink:#26364a;--muted:#68788c;--green:#16845b;--border:#dce5ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;padding:24px 5%}
+header h1{margin:0;font-size:27px}header p{margin:5px 0;color:#dbe8f5}
+.identity{font-size:14px;margin-top:15px;padding-top:12px;border-top:1px solid #7187a1}
+.layout{display:flex;min-height:calc(100vh - 160px)}
+nav{width:245px;background:white;padding:18px;border-right:1px solid var(--border)}
+nav button{display:block;width:100%;text-align:left;padding:12px;border:0;background:white;border-radius:8px;margin-bottom:5px;color:var(--ink);cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:var(--light);color:var(--blue);font-weight:bold}
+main{padding:28px;width:100%;max-width:1200px;margin:auto}
+section{display:none}section.active{display:block}
+h2{color:var(--navy);margin-top:0}h3{color:var(--blue)}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:17px;box-shadow:0 3px 12px rgba(20,50,80,.04)}
+.hero{background:linear-gradient(120deg,#17365d,#326b9f);color:white;padding:30px;border-radius:16px;margin-bottom:20px}
+.hero h2{color:white;font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.stat{font-size:26px;color:var(--blue);font-weight:bold}
+button.action{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer;margin:5px 3px 5px 0}
+button.action:hover{background:var(--navy)}button.secondary{background:#e8eef6;color:var(--navy)}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd7e4;border-radius:7px;margin:7px 0 13px;font:inherit}
+textarea{min-height:100px}.option{display:block;padding:10px;border:1px solid var(--border);border-radius:8px;margin:8px 0;cursor:pointer}
+.option input{width:auto;margin-right:8px}.feedback{padding:12px;border-radius:8px;background:var(--light);margin-top:12px;white-space:pre-wrap}
+.bar{height:12px;background:#e6edf5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}
+.small{font-size:13px;color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+@media(max-width:720px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border)}nav button{min-width:125px;text-align:center;margin:2px}main{padding:15px}header h1{font-size:22px}}
+
+.muted{color:var(--muted)}.callout{background:#edf5f5;border:1px solid #cce7e3;border-radius:12px;padding:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.feedback.bad{background:#fff0ef;border:1px solid #f0cfcc}
+video{width:100%;max-height:330px;background:#101b2b;border-radius:12px}.ar-stage{height:280px;border-radius:13px;background:linear-gradient(135deg,#dce9f3,#c9e5df);display:grid;place-items:center;position:relative;overflow:hidden}
+.ar-overlay{position:absolute;inset:18px;border:1px dashed #245b91;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#173957;background:#ffffff22}
+.ar-object{align-self:center;background:#ffffffdf;border:1px solid #aac8d9;border-radius:14px;padding:14px;box-shadow:0 10px 25px #18344b22;text-align:center}
+.vr-scene{min-height:300px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(#a9c5db 0 45%,#607b8b 45% 48%,#b9c5c7 48%);perspective:700px}
+.vr-wall{position:absolute;inset:0 9% 0;background:linear-gradient(90deg,#d7e3e9,#f2f4f4 50%,#d7e3e9)}
+.vr-window{position:absolute;top:13%;left:12%;width:24%;height:27%;background:linear-gradient(135deg,#9fc8dd,#e2f3f6);border:7px solid #8da2ae}
+.vr-board{position:absolute;right:12%;top:16%;width:28%;height:30%;background:#e8efe9;border:8px solid #9caaa7;display:grid;place-items:center;color:#31534d;font-weight:800;text-align:center}
+.vr-table{position:absolute;bottom:5%;left:19%;width:62%;height:35%;background:#8d7059;transform:rotateX(58deg);border-radius:12px}
+.avatar{position:absolute;bottom:22%;font-size:45px;filter:drop-shadow(0 5px 2px #3334)}.avatar.a{left:25%}.avatar.b{left:48%}.avatar.c{right:21%}
+.vr-caption{position:absolute;top:8px;left:8px;background:#142d4e;color:white;padding:6px 10px;border-radius:8px;font-size:12px}
+.warning{background:#fff7e8;border:1px solid #f0dfb7;border-radius:12px;padding:12px}.chat{height:290px;overflow:auto;border:1px solid #dfe6ee;border-radius:12px;padding:12px;background:#f8fafc}.bubble{max-width:88%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#e8eef5}.bubble.user{margin-left:auto;background:#dcefe9}.bubble b{display:block;font-size:11px;color:#66758a;margin-bottom:3px}.option{display:block}</style>
+</head>
+<body>
+<header>
+<h1>VIRTUAL WORKPLACE LAB</h1>
+<p>Interactive Learning Simulation for Work Motivation and Productivity</p>
+<p><b>Media Pembelajaran Inovatif Psikologi Industri dan Organisasi</b></p>
+<div class="identity">Pengembang:<br><strong>Ulfah Trijayanti, M. Psi., Psikolog</strong></div>
+</header>
+<div class="layout">
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂ Beranda</button>
+<button onclick="showPage('materi',this)">▤ Learning Center</button>
+<button onclick="showPage('kasus',this)">▣ Case Laboratory</button>
+<button onclick="showPage('ar',this)">◈ AR Explorer</button>
+<button onclick="showPage('vr',this)">◉ VR Simulation</button>
+<button onclick="showPage('genai',this)">✦ GenAI Assistant</button>
+<button onclick="showPage('kuis',this)">✓ Evaluasi Formatif</button>
+<button onclick="showPage('rubrik',this)">▦ Rubrik Asesmen</button>
+<button onclick="showPage('refleksi',this)">✎ Refleksi</button>
+<button onclick="showPage('portfolio',this)">▤ Portofolio</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="hero"><h2>Selamat Datang di Virtual Workplace Lab!</h2><p>Jelajahi bagaimana motivasi kerja dapat membentuk perilaku dan produktivitas individu dalam organisasi.</p><button class="action" onclick="showPage('materi')">Mulai Pembelajaran →</button></div>
+<div class="grid">
+<div class="card"><div class="stat">01</div><h3>Learning Center</h3><p>Pelajari teori motivasi dan produktivitas kerja.</p></div>
+<div class="card"><div class="stat">02</div><h3>Case Laboratory</h3><p>Analisis permasalahan dalam organisasi.</p></div>
+<div class="card"><div class="stat">03</div><h3>AR & VR Simulation</h3><p>Eksplorasi konsep dan keputusan melalui simulasi.</p></div>
+<div class="card"><div class="stat">04</div><h3>Assessment</h3><p>Evaluasi pemahaman dan kompetensi pembelajaran.</p></div>
+</div>
+<div class="card"><h3>Capaian Pembelajaran</h3><p>Mahasiswa mampu menganalisis faktor-faktor psikologis yang memengaruhi motivasi dan produktivitas kerja serta merancang rekomendasi intervensi berdasarkan teori dan bukti empiris dengan mempertimbangkan etika profesi.</p></div>
+<div class="card"><h3>Alur Pembelajaran</h3><p>Eksplorasi teori → Analisis kasus → Simulasi keputusan → Evaluasi → Refleksi → Portofolio.</p></div>
+</section>
+<section id="materi">
+<h2>Learning Center</h2>
+<div class="card"><h3>1. Konsep Motivasi Kerja</h3><p>Motivasi kerja merupakan proses psikologis yang memengaruhi arah, intensitas, dan ketekunan perilaku individu dalam mencapai tujuan pekerjaan.</p><h3>Teori-teori Motivasi</h3><ul>
+<li><b>Herzberg:</b> Faktor hygiene mencegah ketidakpuasan, sedangkan motivator mendorong kepuasan dan pertumbuhan kerja.</li>
+<li><b>Vroom:</b> Motivasi dipengaruhi expectancy, instrumentality, dan valence.</li>
+<li><b>Adams:</b> Karyawan mengevaluasi keadilan melalui perbandingan rasio input dan outcome.</li>
+<li><b>Deci dan Ryan:</b> Motivasi berkaitan dengan pemenuhan kebutuhan autonomy, competence, dan relatedness.</li>
+<li><b>Locke dan Latham:</b> Tujuan yang spesifik dan menantang, disertai umpan balik, mendukung kinerja.</li></ul></div>
+<div class="card"><h3>2. Konsep Produktivitas Kerja</h3><p>Produktivitas kerja menggambarkan hubungan antara output yang dihasilkan dengan input atau sumber daya yang digunakan dalam proses kerja.</p><div class="feedback"><b>Produktivitas = Output / Input</b></div><p>Produktivitas perlu dilihat bersama kualitas hasil, efisiensi, ketepatan waktu, dan keberlanjutan proses kerja.</p><h3>Faktor yang Memengaruhi Produktivitas</h3><ul><li>Kompetensi dan keterampilan individu.</li><li>Motivasi dan keterikatan kerja.</li><li>Kepemimpinan dan dukungan organisasi.</li><li>Lingkungan dan fasilitas kerja.</li><li>Kejelasan peran dan koordinasi.</li><li>Sistem penghargaan dan umpan balik.</li></ul></div>
+<div class="card"><h3>3. Hubungan Motivasi dan Produktivitas</h3><p>Motivasi dapat mendorong usaha, ketekunan, dan arah perilaku kerja. Namun, motivasi tidak otomatis menghasilkan produktivitas tinggi. Kemampuan, sumber daya, desain pekerjaan, dan dukungan organisasi juga berperan.</p></div>
+</section>
+<section id="kasus"><h2>Case Laboratory</h2>
+<div class="card"><h3>Kasus A – Organisasi Sipil</h3><p>Sebuah unit pelayanan mengalami penurunan produktivitas. Beberapa pegawai menyampaikan bahwa pembagian tugas dirasakan tidak seimbang, apresiasi terhadap kontribusi belum konsisten, dan target pekerjaan kurang jelas.</p><b>Tugas analisis:</b><ol><li>Identifikasi gejala dan kemungkinan akar masalah.</li><li>Gunakan minimal dua teori motivasi untuk menjelaskan kasus.</li><li>Tentukan data tambahan yang perlu dikumpulkan.</li><li>Rancang intervensi untuk meningkatkan motivasi dan produktivitas.</li></ol></div>
+<div class="card"><h3>Kasus B – Organisasi Militer (Skenario Fiktif)</h3><p>Dalam sebuah unit dukungan administrasi, penyelesaian pekerjaan mengalami keterlambatan. Anggota unit memiliki persepsi berbeda mengenai pembagian tanggung jawab, kejelasan target, dan umpan balik dari pimpinan.</p><b>Tugas analisis:</b><ol><li>Identifikasi faktor individu dan organisasi yang mungkin berpengaruh.</li><li>Analisis kebutuhan kompetensi, kejelasan peran, dan motivasi.</li><li>Susun rekomendasi perbaikan koordinasi dan produktivitas.</li><li>Tentukan indikator keberhasilan intervensi.</li></ol></div>
+<div class="card"><h3>Lembar Jawaban Analisis Kasus</h3><textarea id="caseAnswer" placeholder="Tuliskan hasil analisis kasus, teori yang digunakan, dan rekomendasi intervensi..."></textarea><button class="action" onclick="saveText('Analisis Kasus','caseAnswer')">Simpan Analisis</button></div>
+</section>
+<section id="ar">
+ <h2>AR Explorer</h2><p class="small">Visualisasi konsep psikologi kerja melalui tampilan kamera dan kartu konsep.</p>
+ <div class="card"><h3>Eksplorasi konsep melalui kamera</h3><p class="muted small">Izinkan kamera untuk menampilkan overlay kartu konsep. Kamera hanya digunakan sebagai latar visual pada prototipe ini; belum ada marker tracking atau penempatan objek spasial.</p><video id="camera" autoplay playsinline muted style="display:none"></video><div class="ar-stage" id="arStage"><div class="ar-overlay"><span>VIRTUAL WORKPLACE LAB • AR VIEW</span><div class="ar-object"><div style="font-size:34px">⚖️</div><b>PERSEPSI KEADILAN</b><div class="small">Input ↔ Outcome</div></div><span class="small">Pilih konsep di bawah untuk mengganti overlay</span></div></div><div class="actions"><button class="action" onclick="startCamera()">Aktifkan kamera</button><button class="action secondary" onclick="stopCamera()">Matikan kamera</button></div><div id="camMsg" class="small" style="margin-top:8px"></div>
+ <label for="arConcept">Pilih objek konsep</label><select id="arConcept" onchange="changeAR()"><option value="equity">Equity Theory</option><option value="vroom">Expectancy Theory</option><option value="herzberg">Herzberg</option><option value="sdt">Self-Determination Theory</option><option value="conflict">Peta Konflik</option></select><div id="arExplanation" class="callout" style="margin-top:10px">Equity Theory: individu membandingkan input dan outcome dengan pembanding yang dianggap relevan.</div></div>
+ <div class="card"><h3>Pertanyaan AR</h3><p>Seorang pegawai menilai kontribusinya lebih besar, tetapi memperoleh penghargaan setara dengan rekan kerja. Konsep apa yang paling relevan?</p><b>Jawaban:</b> Equity Theory, dengan catatan persepsi perlu diverifikasi melalui data beban kerja, kompleksitas, dan outcome.</div>
+</section>
+<section id="vr">
+ <h2>VR Simulation</h2><p class="small">Latihan mengambil keputusan dalam lingkungan kerja virtual berbasis web.</p>
+ <div class="card"><div class="vr-scene"><div class="vr-wall"></div><div class="vr-window"></div><div class="vr-board">WORKPLACE<br>MEETING</div><div class="vr-table"></div><div class="avatar a">🧑🏻‍💼</div><div class="avatar b">👩🏽‍💼</div><div class="avatar c">🧑🏽‍💼</div><span class="vr-caption">SIMULASI RUANG RAPAT • 3D WEB SCENE</span></div><p class="small muted">Simulasi visual 3D sederhana; belum merupakan pengalaman headset VR/WebXR.</p><h3>Kasus: ketidakadilan pembagian beban kerja</h3><p>Andi merasa menangani pekerjaan lebih banyak daripada Budi, sedangkan keduanya menerima penghargaan yang sama. Supervisor meminta Anda memberikan rekomendasi awal.</p>
+ <div id="vrChoices">
+ <label class="option"><input type="radio" name="vr" value="a"> Langsung menyetujui keluhan Andi dan meminta bonus tambahan.</label>
+ <label class="option"><input type="radio" name="vr" value="b"> Mengabaikan keluhan karena pembagian kerja adalah kewenangan supervisor.</label>
+ <label class="option"><input type="radio" name="vr" value="c"> Mengumpulkan data beban kerja, kompleksitas tugas, tanggung jawab, dan outcome kedua pegawai.</label>
+ <label class="option"><input type="radio" name="vr" value="d"> Menyimpulkan Andi kurang memiliki motivasi.</label></div><div class="actions"><button class="action" onclick="checkVR()">Kirim keputusan</button><button class="action secondary" onclick="resetVR()">Ulangi simulasi</button></div><div id="vrFeedback"></div></div>
+ <div class="card"><h3>Variasi konteks militer</h3><p>Dalam satuan pendidikan dan pelatihan, staf perencanaan dan staf pelaksana berbeda pandangan mengenai pembagian tanggung jawab kegiatan. Tugas Anda adalah mengklarifikasi uraian tugas, kewenangan, alur koordinasi, dan mekanisme komunikasi dengan tetap menghormati ketentuan organisasi.</p><p><b>Jawaban yang diharapkan:</b> lakukan klarifikasi peran berbasis dokumen dan wawancara, identifikasi titik tumpang tindih atau kekosongan tanggung jawab, fasilitasi kesepakatan koordinasi, dan evaluasi pelaksanaannya.</p></div>
+<div class="card"><h3>Rancang Intervensi</h3><textarea id="intervention" placeholder="Tuliskan intervensi yang akan dilakukan, dasar teori, target, dan indikator evaluasi..."></textarea><button class="action" onclick="saveText('Rancangan Intervensi','intervention')">Simpan Rancangan</button></div></section>
+<section id="genai">
+ <h2>GenAI Consultant</h2><p class="small">Latihan roleplay dan prompt tutor untuk mengembangkan penalaran profesional.</p>
+ <div class="warning small" style="margin-bottom:14px"><b>Transparansi:</b> chat di prototipe ini adalah simulasi respons lokal berbasis skenario. Untuk GenAI sesungguhnya, gunakan layanan model AI melalui integrasi API yang aman atau buka layanan eksternal. Jangan masukkan data pribadi atau rahasia organisasi.</div>
+ <div class="card"><label for="role">Pilih karakter virtual</label><select id="role"><option value="employee">Pegawai dengan motivasi menurun</option><option value="supervisor">Supervisor pembagi beban kerja</option><option value="military">Personel staf pendidikan dan pelatihan (kasus fiktif)</option><option value="colleague">Rekan kerja dalam konflik koordinasi</option></select><div class="chat" id="chat"><div class="bubble"><b>VIRTUAL EMPLOYEE</b>Saya merasa kontribusi saya belum dihargai. Saya sudah bekerja keras, tetapi belum memahami kriteria promosi dan pembagian beban kerja.</div></div><label for="message">Pertanyaan mahasiswa</label><textarea id="message" placeholder="Contoh: Dapatkah Anda menjelaskan situasi yang membuat Anda merasa kontribusi belum dihargai?"></textarea><div class="actions"><button class="action" onclick="sendChat()">Kirim pertanyaan</button><button class="action secondary" onclick="resetChat()">Mulai ulang</button></div></div>
+ <div class="card"><h3>Prompt tutor GenAI siap salin</h3><label for="promptType">Pilih prompt</label><select id="promptType" onchange="showPrompt()"><option value="motivation">Analisis motivasi kerja</option><option value="conflict">Simulasi konflik antarpegawai</option><option value="military">Konsultan organisasi militer</option><option value="intervention">Perancang intervensi</option></select><textarea id="promptText" readonly></textarea><div class="actions"><button class="action" onclick="copyGenPrompt()">Salin prompt</button><a href="https://gemini.google.com/" target="_blank" rel="noopener"><button class="action secondary">Buka Gemini</button></a></div></div>
+</section>
+<section id="kuis"><h2>Evaluasi Formatif</h2><div class="card">
+<p><b>1. Menurut teori Vroom, valence merujuk pada...</b></p><label class="option"><input type="radio" name="q1" value="0">Keyakinan bahwa usaha menghasilkan kinerja</label><label class="option"><input type="radio" name="q1" value="1">Nilai atau daya tarik outcome bagi individu</label><label class="option"><input type="radio" name="q1" value="0">Hubungan antarpegawai</label>
+<p><b>2. Produktivitas kerja secara konseptual membandingkan...</b></p><label class="option"><input type="radio" name="q2" value="1">Output dengan input</label><label class="option"><input type="radio" name="q2" value="0">Motivasi dengan kepuasan</label><label class="option"><input type="radio" name="q2" value="0">Usia dengan masa kerja</label>
+<p><b>3. Faktor yang termasuk kebutuhan dasar dalam SDT adalah...</b></p><label class="option"><input type="radio" name="q3" value="1">Autonomy, competence, relatedness</label><label class="option"><input type="radio" name="q3" value="0">Reward, punishment, control</label><label class="option"><input type="radio" name="q3" value="0">Output, input, efisiensi</label>
+<button class="action" onclick="gradeQuiz()">Periksa Jawaban</button><div id="quizResult" class="feedback">Skor dan umpan balik akan tampil di sini.</div></div></section>
+<section id="rubrik"><h2>Rubrik Asesmen</h2><p>Pilih tingkat capaian mahasiswa untuk setiap dimensi. Skor dihitung secara otomatis.</p><div class="card" id="rubricForm"></div><div class="card"><h3>Hasil Penilaian</h3><div class="stat" id="rubricScore">0 / 100</div><div class="bar"><span id="rubricBar" style="width:0%"></span></div><p id="rubricLabel">Belum dinilai</p><button class="action" onclick="saveRubric()">Simpan Penilaian</button></div></section>
+<section id="refleksi"><h2>Refleksi Pembelajaran</h2><div class="card"><label>1. Apa konsep paling penting yang Anda pelajari?</label><textarea id="r1"></textarea><label>2. Bagaimana motivasi dapat memengaruhi produktivitas kerja?</label><textarea id="r2"></textarea><label>3. Apa tantangan dalam merancang intervensi organisasi?</label><textarea id="r3"></textarea><label>4. Bagaimana Anda memastikan rekomendasi tetap etis dan berbasis bukti?</label><textarea id="r4"></textarea><button class="action" onclick="saveReflection()">Simpan Refleksi</button></div></section>
+<section id="portfolio"><h2>Portofolio Pembelajaran</h2><div class="card"><h3>Rekap Aktivitas</h3><div id="portfolioData">Belum ada hasil yang tersimpan.</div><button class="action" onclick="exportData()">Ekspor Portofolio JSON</button><button class="action secondary" onclick="clearData()">Hapus Data Lokal</button><p class="small">Data disimpan pada browser/perangkat yang digunakan melalui localStorage. Data tidak otomatis tersinkronisasi ke perangkat lain.</p></div></section>
+</main></div>
+<footer>Virtual Workplace Lab · Media Pembelajaran Psikologi Industri dan Organisasi<br>Dikembangkan oleh Ulfah Trijayanti, M. Psi., Psikolog</footer>
+<script>
+const pages=document.querySelectorAll('main section');
+function showPage(id,btn){pages.forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='portfolio')renderPortfolio();if(id!=='ar')stopCamera();}
+function getData(){return JSON.parse(localStorage.getItem('workplaceLab')||'{}');}
+function putData(key,value){let data=getData();data[key]=value;localStorage.setItem('workplaceLab',JSON.stringify(data));}
+function saveText(label,id){putData(label,document.getElementById(id).value);alert(label+' berhasil disimpan di browser.');}
+function copyPrompt(id){const el=document.getElementById(id);navigator.clipboard.writeText(el.value).then(()=>alert('Prompt berhasil disalin.')).catch(()=>alert('Silakan salin teks prompt secara manual.'));}
+function gradeQuiz(){let score=0;for(let i=1;i<=3;i++){let selected=document.querySelector('input[name=q'+i+']:checked');if(selected)score+=Number(selected.value);}let result=Math.round(score/3*100);let message=result===100?'Sangat baik! Seluruh jawaban benar.':result>=67?'Baik. Pelajari kembali konsep yang belum tepat.':'Perlu belajar kembali. Baca materi dan coba lagi.';document.getElementById('quizResult').innerHTML='<b>Skor: '+result+'/100</b><br>'+message;putData('Skor Kuis',result);}
+const rubricItems=[['Penguasaan konsep dan teori',15],['Eksplorasi AR',10],['Analisis kasus',20],['Pengambilan keputusan VR',20],['Rancangan intervensi dan evaluasi',20],['Refleksi, etika, dan portofolio',15]];
+function buildRubric(){const form=document.getElementById('rubricForm');rubricItems.forEach((item,i)=>{let div=document.createElement('div');div.innerHTML='<h3>'+item[0]+' ('+item[1]+'%)</h3><select id="rb'+i+'" onchange="calculateRubric()"><option value="0">Pilih tingkat capaian</option><option value="4">4 – Sangat Baik</option><option value="3">3 – Baik</option><option value="2">2 – Cukup</option><option value="1">1 – Perlu Perbaikan</option></select>';form.appendChild(div);});}
+function calculateRubric(){let total=0,complete=true;rubricItems.forEach((item,i)=>{let v=Number(document.getElementById('rb'+i).value);if(!v)complete=false;total+=item[1]*v/4;});total=Math.round(total);document.getElementById('rubricScore').innerText=total+' / 100';document.getElementById('rubricBar').style.width=total+'%';document.getElementById('rubricLabel').innerText=!complete?'Lengkapi seluruh dimensi untuk penilaian final.':total>=86?'Sangat Baik':total>=76?'Baik':total>=60?'Cukup':'Perlu Perbaikan';window.rubricCurrent={score:total,complete};}
+function saveRubric(){calculateRubric();if(!window.rubricCurrent.complete){alert('Lengkapi semua dimensi rubrik.');return;}putData('Nilai Rubrik',window.rubricCurrent.score);alert('Nilai rubrik berhasil disimpan.');}
+function saveReflection(){putData('Refleksi',{konsep:document.getElementById('r1').value,hubungan:document.getElementById('r2').value,tantangan:document.getElementById('r3').value,etika:document.getElementById('r4').value});alert('Refleksi berhasil disimpan.');}
+function renderPortfolio(){let data=getData(),html='';Object.keys(data).forEach(key=>{let value=typeof data[key]==='object'?JSON.stringify(data[key],null,2):data[key];html+='<div class="feedback"><b>'+key+'</b><br>'+escapeHtml(String(value))+'</div>';});document.getElementById('portfolioData').innerHTML=html||'Belum ada hasil yang tersimpan.';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function exportData(){const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Portofolio_Virtual_Workplace_Lab.json';a.click();URL.revokeObjectURL(url);}
+function clearData(){if(confirm('Hapus seluruh data portofolio pada browser ini?')){localStorage.removeItem('workplaceLab');renderPortfolio();}}
+const arText={equity:'Equity Theory: individu membandingkan input (waktu, tenaga, kompetensi) dan outcome (gaji, pengakuan, promosi) dengan pembanding yang dianggap relevan.',vroom:'Expectancy Theory: Expectancy (usaha → kinerja), Instrumentality (kinerja → outcome), dan Valence (nilai outcome).',herzberg:'Herzberg: hygiene factors mencegah ketidakpuasan; motivators seperti pencapaian, pengakuan, tanggung jawab, dan perkembangan mendukung kepuasan.',sdt:'Self-Determination Theory: Autonomy, Competence, dan Relatedness merupakan kebutuhan psikologis dasar.',conflict:'Peta konflik: identifikasi apakah konflik berkaitan dengan tugas, proses, atau relasi; lalu pilih strategi sesuai konteks.'};
+function changeAR(){document.getElementById('arExplanation').textContent=arText[document.getElementById('arConcept').value];}
+let cameraStream=null;
+async function startCamera(){if(cameraStream)return;let m=document.getElementById('camMsg');m.className='small';m.textContent='';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.className='feedback bad small';m.innerHTML='<b>Kamera tidak tersedia di halaman ini.</b> Kamera hanya bisa dipakai jika halaman dibuka lewat link HTTPS (bukan dari file yang diunduh). Buka melalui link yang dibagikan.';return;}try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});let v=document.getElementById('camera');v.srcObject=cameraStream;v.style.display='block';document.getElementById('arStage').style.background='transparent';document.getElementById('arStage').prepend(v);v.style.position='absolute';v.style.inset='0';v.style.width='100%';v.style.height='100%';v.style.objectFit='cover';document.querySelector('.ar-overlay').style.zIndex='2';m.textContent='Kamera aktif.';}catch(e){cameraStream=null;m.className='feedback bad small';m.innerHTML='<b>Kamera tidak dapat diakses.</b> Izinkan akses kamera pada browser (ikon gembok di address bar), lalu coba lagi.';}}
+function stopCamera(){if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;let v=document.getElementById('camera');v.srcObject=null;v.style.display='none';document.getElementById('arStage').style.background='linear-gradient(135deg,#dce9f3,#c9e5df)';let m=document.getElementById('camMsg');if(m){m.className='small';m.textContent='';}}
+function checkVR(){let v=document.querySelector('input[name="vr"]:checked');let f=document.getElementById('vrFeedback');if(!v){f.innerHTML='<div class="feedback bad">Pilih salah satu keputusan terlebih dahulu.</div>';return;}if(v.value==='c'){f.innerHTML='<div class="feedback"><b>Keputusan tepat.</b><p>Pengumpulan data membantu memverifikasi persepsi sebelum intervensi. Periksa volume, kompleksitas, kualitas, tanggung jawab, dan outcome. Gunakan Equity Theory sebagai salah satu lensa analisis.</p></div>';putData('Keputusan Simulasi','Keputusan tepat (opsi C): mengumpulkan data sebelum intervensi.');}else{f.innerHTML='<div class="feedback bad"><b>Keputusan perlu diperbaiki.</b><p>Jangan langsung menyetujui, mengabaikan, atau memberi label. Lakukan asesmen multi-sumber dan verifikasi pembagian kerja sebelum merekomendasikan intervensi.</p></div>';putData('Keputusan Simulasi','Keputusan perlu diperbaiki (opsi '+v.value.toUpperCase()+').');}}
+function resetVR(){document.querySelectorAll('input[name="vr"]').forEach(x=>x.checked=false);document.getElementById('vrFeedback').innerHTML='';}
+const prompts={motivation:'Bertindaklah sebagai tutor Psikologi Industri dan Organisasi. Buat kasus fiktif penurunan motivasi kerja dalam organisasi sipil atau militer. Minta mahasiswa mengidentifikasi masalah, menganalisis dengan teori Maslow, ERG, Herzberg, McClelland, Vroom, Equity, Goal Setting, atau SDT, menentukan data yang perlu dikumpulkan, lalu merancang intervensi. Jangan langsung memberikan jawaban; ajukan pertanyaan bertahap dan berikan feedback atas argumentasi mahasiswa.',conflict:'Bertindaklah sebagai pegawai yang mengalami konflik dengan rekan kerja. Mahasiswa berperan sebagai psikolog I/O yang melakukan wawancara awal. Jawab sesuai karakter kasus fiktif. Setelah wawancara, minta mahasiswa mengidentifikasi sumber konflik, membedakan konflik tugas/proses/relasi, memilih strategi penyelesaian, dan menyusun rekomendasi. Berikan feedback atas keterampilan menggali informasi dan sikap profesional.',military:'Bertindaklah sebagai tutor Psikologi I/O untuk konteks organisasi militer. Buat kasus fiktif mengenai motivasi, pembagian kerja, komunikasi, atau konflik dalam lingkungan staf dan pendidikan. Fokus pada kesejahteraan personel, koordinasi, kepemimpinan, keadilan, serta etika. Hindari informasi operasional, rahasia, atau sensitif. Minta mahasiswa menyusun analisis dan intervensi yang menghormati struktur dan ketentuan organisasi.',intervention:'Bertindaklah sebagai pembimbing proyek intervensi Psikologi I/O. Minta mahasiswa merancang program berdasarkan diagnosis: tujuan, sasaran, landasan teori, aktivitas, jadwal, indikator proses dan hasil, metode evaluasi, risiko, dan pertimbangan etika. Uji kelayakan rekomendasi dengan pertanyaan kritis dan jangan mengarang data.'};
+function showPrompt(){document.getElementById('promptText').value=prompts[document.getElementById('promptType').value];}showPrompt();
+function copyGenPrompt(){navigator.clipboard?.writeText(document.getElementById('promptText').value).then(()=>alert('Prompt disalin.')).catch(()=>alert('Pilih dan salin teks prompt secara manual.'));}
+const roleOpen={employee:'Saya merasa kontribusi saya belum dihargai. Saya sudah bekerja keras, tetapi belum memahami kriteria promosi dan pembagian beban kerja.',supervisor:'Saya perlu memastikan pembagian tugas berjalan adil, tetapi saya belum memiliki data beban kerja yang lengkap.',military:'Dalam skenario fiktif ini, tim staf memiliki perbedaan pemahaman tentang pembagian tanggung jawab kegiatan. Saya ingin koordinasi lebih jelas tanpa mengabaikan ketentuan organisasi.',colleague:'Saya merasa rekan kerja sering mengubah kesepakatan tugas tanpa memberi tahu saya. Akibatnya, pekerjaan tim terlambat.'};
+function resetChat(){document.getElementById('chat').innerHTML='<div class="bubble"><b>VIRTUAL ROLEPLAY</b>'+roleOpen[document.getElementById('role').value]+'</div>';}
+document.getElementById('role').addEventListener('change',resetChat);
+function sendChat(){let t=document.getElementById('message').value.trim();if(!t)return;let c=document.getElementById('chat');c.innerHTML+='<div class="bubble user"><b>MAHASISWA</b>'+escapeHtml(t)+'</div>';let answer='Terima kasih atas pertanyaannya. Yang paling saya rasakan adalah ketidakjelasan proses dan harapan kerja. Saya berharap ada penjelasan kriteria, pembagian peran, serta kesempatan menyampaikan masukan.';if(/data|bukti|contoh|kapan|berapa/i.test(t))answer='Contoh yang dapat saya sampaikan adalah pembagian tugas dan kriteria penilaian belum dijelaskan secara rinci. Saya belum memiliki data pembanding yang lengkap, sehingga perlu ditinjau bersama.';if(/harapan|dukungan|solusi|perubahan/i.test(t))answer='Saya berharap ada komunikasi yang terbuka, kejelasan peran, kriteria yang transparan, dan tindak lanjut yang disepakati bersama.';if(/perasaan|dampak|pengaruh/i.test(t))answer='Situasi ini membuat saya kurang yakin apakah usaha saya dihargai. Saya menjadi lebih berhati-hati untuk mengambil inisiatif.';c.innerHTML+='<div class="bubble"><b>VIRTUAL ROLEPLAY</b>'+answer+'</div>';document.getElementById('message').value='';c.scrollTop=c.scrollHeight;}
+resetChat();
+buildRubric();
+</script>
+</body>
+</html>
