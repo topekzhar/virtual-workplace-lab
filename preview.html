@@ -7,261 +7,342 @@
   <title>Virtual Workplace Lab — Motivasi Kerja, Dinamika Peran &amp; Produktivitas</title>
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --primary-ring: rgba(29, 78, 216, 0.18);
-      --bg-page: #f6f8fc;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --text-main: #0f172a;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
       --text-body: #334155;
       --text-muted: #64748b;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --amber-text: #92400e;
-      --green: #15803d;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-ring: rgba(29, 78, 216, 0.2);
+      --accent: #0ea5e9;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
       --radius-sm: 10px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 24px;
-      --space-6: 32px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
+      --header-h: 112px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
       font-size: 15px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
 
+    a { color: inherit; text-decoration: none; }
+
     :focus-visible {
       outline: 3px solid var(--primary-ring);
       outline-offset: 2px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-5); }
+    section[id], main[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 
-    /* ---------- Header ---------- */
+    /* ---------- Header & Navigation ---------- */
     header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: saturate(180%) blur(8px);
+      background: rgba(255, 255, 255, 0.95);
       -webkit-backdrop-filter: saturate(180%) blur(8px);
+      backdrop-filter: saturate(180%) blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 30;
     }
 
     .header-top {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px 12px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: var(--space-4);
-      padding: var(--space-4) 0 var(--space-3);
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .brand { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
-    .brand-logo {
-      width: 44px; height: 44px; flex-shrink: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    .brand-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       display: grid; place-items: center;
-      font-weight: 800; font-size: 17px; letter-spacing: 0.02em;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+      font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);
     }
 
-    .brand-title h1 { font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-    .brand-title p { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
+    .brand-title { font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
 
-    .portfolio-widget {
-      background: var(--bg-soft);
+    .portfolio-pill {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+      background: var(--surface-muted);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: var(--space-2) var(--space-4);
-      min-width: 220px;
-      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .portfolio-pill strong { color: var(--primary); font-size: 12.5px; min-width: 34px; text-align: right; }
+
+    .portfolio-bar { width: 96px; height: 7px; background: #dbe3ee; border-radius: 999px; overflow: hidden; }
+    .portfolio-bar > span {
+      display: block; width: 0%; height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
     }
 
-    .portfolio-meta {
-      display: flex; justify-content: space-between; gap: var(--space-3);
-      font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
-      color: var(--text-muted); margin-bottom: 6px;
-    }
-    .portfolio-meta span:last-child { color: var(--primary); }
-
-    .progress-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1d4ed8, #3b82f6); border-radius: 999px; transition: width 0.35s ease; }
-
-    /* ---------- Navigation ---------- */
-    .nav-wrap { position: relative; }
+    .nav-wrap { border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.6); position: relative; }
     .nav-wrap::after {
-      content: ""; position: absolute; top: 0; right: 0; bottom: 12px; width: 28px;
+      content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28px;
       background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
       pointer-events: none;
     }
 
-    .nav-tabs {
-      display: flex; gap: var(--space-1);
-      overflow-x: auto; padding-bottom: var(--space-3);
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    nav {
+      max-width: 1180px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
-    .nav-tabs::-webkit-scrollbar { display: none; }
+    nav::-webkit-scrollbar { display: none; }
 
-    .nav-btn {
-      border: none; background: transparent; color: var(--text-body);
-      font: inherit; font-size: 13.5px; font-weight: 500;
-      padding: 8px 14px; border-radius: 999px;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease;
+    .nav-link {
+      padding: 12px 14px;
+      font-size: 13px; font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap; flex-shrink: 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .nav-btn:hover { background: #f1f5f9; color: var(--text-main); }
-    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .nav-link:hover { color: var(--text); }
+    .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     /* ---------- Layout ---------- */
-    main { padding: var(--space-5) 0 var(--space-6); }
-
-    .tab-panel { display: none; flex-direction: column; gap: var(--space-5); }
-    .tab-panel.active { display: flex; animation: fadeIn 0.25s ease; }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    main {
+      max-width: 1180px; margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
 
     .card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      box-shadow: var(--shadow);
     }
 
-    .badge-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 600; line-height: 1.4;
-      color: var(--primary); background: var(--primary-soft);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: var(--space-3);
+    .card-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
     }
 
-    .section-eyebrow {
-      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--primary); margin-bottom: var(--space-1);
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 4px;
     }
-    .section-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: var(--space-2); }
-    .section-note { font-size: 13.5px; color: var(--text-muted); margin-bottom: var(--space-4); line-height: 1.55; }
+
+    .card h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); }
+    .card h3 { font-size: 16.5px; font-weight: 700; line-height: 1.35; color: var(--text); margin-bottom: 6px; }
+    .card-sub { font-size: 14px; color: var(--text-muted); margin-top: 4px; line-height: 1.65; }
+    .box-soft .card-sub { color: var(--text-body); }
+
+    .pill-muted {
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+      background: var(--surface-muted); color: var(--text-muted);
+      padding: 6px 12px; border-radius: 999px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+    .box-soft {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
 
     /* ---------- Hero ---------- */
-    .hero h2 { font-size: clamp(24px, 4.2vw, 32px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 6px; }
-    .hero-subtitle { font-size: 15.5px; font-weight: 600; color: var(--primary); margin-bottom: var(--space-4); }
-    .hero-desc { font-size: 14.5px; color: var(--text-body); max-width: 820px; margin-bottom: var(--space-5); line-height: 1.7; }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 28px rgba(29, 78, 216, 0.22);
+    }
 
-    .hero-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-5); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 16px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px; border-radius: 999px; font-weight: 600;
+    }
 
-    .btn-primary, .btn-secondary {
+    .hero h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero-subtitle { font-size: 16px; font-weight: 600; color: #bae6fd; margin-bottom: 14px; }
+    .hero-focus { font-size: 14.5px; margin-bottom: 12px; }
+    .hero-desc { max-width: 840px; font-size: 15px; line-height: 1.7; color: #e2e8f0; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 14px 16px; min-width: 0;
+    }
+    .stat-label { font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
+    .stat-value { font-size: 16px; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
       font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2;
-      padding: 11px 18px; border-radius: var(--radius-sm); cursor: pointer;
+      cursor: pointer; border: 1px solid transparent;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-    .btn-secondary { background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); }
-    .btn-secondary:hover { background: var(--bg-soft); border-color: #94a3b8; }
-    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #fff; color: var(--primary-dark); }
+    .btn-primary:hover { background: #f1f5f9; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-accent { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-accent:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-muted); border-color: #94a3b8; }
+    .btn.is-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
 
-    /* ---------- Stats ---------- */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3);
-      padding-top: var(--space-5); border-top: 1px solid var(--border);
+    /* ---------- Forms ---------- */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 13px; font-weight: 600; color: var(--text-body); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font: inherit; font-size: 14px;
+      color: var(--text); background: var(--surface);
     }
-    .stat-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); min-width: 0; }
-    .stat-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
-    .stat-value { font-size: 14.5px; font-weight: 700; color: var(--text-main); overflow-wrap: anywhere; }
-
-    /* ---------- Identity + Developer ---------- */
-    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-5); }
-
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-body); margin-bottom: 6px; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 10px 12px; font: inherit; font-size: 14px;
-      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      background: #fff; color: var(--text-main);
+    input[type="radio"] { width: auto; margin-top: 4px; accent-color: var(--primary); flex-shrink: 0; }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring);
     }
-    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); }
 
-    .dev-profile { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: var(--space-4); }
-    .dev-header { display: flex; align-items: center; gap: 14px; margin-bottom: var(--space-3); }
-    .avatar-circle {
-      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
-      background: var(--primary-soft); color: var(--primary);
-      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    .save-status { font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
+
+    /* ---------- Developer & CPMK ---------- */
+    .dev-box { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .dev-info { display: flex; align-items: center; gap: 16px; max-width: 760px; }
+    .dev-info h2 { font-size: 18px; }
+    .avatar {
+      width: 54px; height: 54px; flex-shrink: 0;
+      border-radius: 14px; background: var(--primary-light); color: var(--primary);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
     }
-    .dev-name { font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 2px; }
-    .dev-role { font-size: 12.5px; color: var(--text-muted); }
 
-    /* ---------- CPMK ---------- */
-    .cpmk-list { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
-    .cpmk-item { display: flex; align-items: flex-start; gap: 14px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px var(--space-4); }
-    .cpmk-num { width: 26px; height: 26px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12.5px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
-    .cpmk-text { font-size: 14px; color: var(--text-body); line-height: 1.6; }
+    .cpmk-list { display: grid; gap: 12px; }
+    .cpmk-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px; border-radius: var(--radius-md);
+      background: var(--surface-muted); border: 1px solid var(--border);
+      font-size: 14.5px; color: var(--text-body); line-height: 1.65;
+    }
+    .cpmk-num {
+      width: 30px; height: 30px; flex-shrink: 0; margin-top: 1px;
+      border-radius: 999px; background: var(--primary); color: #fff;
+      font-size: 13px; font-weight: 700; display: grid; place-items: center;
+    }
+    .cpmk-code { font-weight: 700; color: var(--primary-dark); }
 
-    /* ---------- Stages ---------- */
-    .stages-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+    /* ---------- Stages & tabs ---------- */
+    .stages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .stage-card {
-      text-align: left; font: inherit; color: inherit; width: 100%;
-      background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 18px; cursor: pointer;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px; background: var(--bg);
+      display: flex; flex-direction: column; gap: 6px;
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
-    .stage-card:hover { border-color: #93c5fd; background: #fff; box-shadow: var(--shadow-md); transform: translateY(-1px); }
-    .stage-tag { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.05em; margin-bottom: 6px; }
-    .stage-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .stage-card p { font-size: 13.5px; color: var(--text-body); line-height: 1.55; }
+    a.stage-card:hover { border-color: #93c5fd; background: #fff; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); transform: translateY(-1px); }
+    .stage-card h3 { margin-bottom: 0; }
+    .stage-card p { font-size: 14px; color: var(--text-muted); }
+    .stage-tag { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.05em; }
 
-    /* ---------- Ethics ---------- */
-    .ethics-banner {
-      background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius-md);
-      padding: var(--space-4) 18px; display: flex; gap: var(--space-3); align-items: flex-start;
-      color: var(--amber-text); font-size: 13.5px; line-height: 1.6;
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 9px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-body);
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .ethics-icon { width: 22px; height: 22px; border-radius: 50%; background: #f59e0b; color: #fff; font-weight: 800; font-size: 12px; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .tab-btn:hover { background: var(--surface-muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* ---------- Module tabs ---------- */
-    .module-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
-    .status-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--amber-text); background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-
-    .module-placeholder { padding: var(--space-5); background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
-    .module-placeholder p { font-size: 14.5px; color: var(--text-body); line-height: 1.65; }
-    .module-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
-    .demo-note { font-size: 12.5px; color: var(--text-muted); margin-top: var(--space-3); }
-
-    /* ---------- Toast ---------- */
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
-      background: #0f172a; color: #fff; font-size: 13.5px; font-weight: 500;
-      padding: 11px 18px; border-radius: 999px; box-shadow: var(--shadow-md);
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 100; max-width: calc(100vw - 32px); text-align: center;
+    /* ---------- Feedback & quiz ---------- */
+    .feedback-box {
+      margin-top: 14px; padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text);
+      font-size: 14px; line-height: 1.6; display: none;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .feedback-box.is-warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
 
-    footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: var(--space-5) 0; text-align: center; font-size: 12.5px; color: var(--text-muted); line-height: 1.7; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 14px; margin-top: 8px;
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      background: var(--surface); cursor: pointer;
+      font-size: 14px; font-weight: 400; color: var(--text-body); line-height: 1.55;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .quiz-option:hover { border-color: #94a3b8; }
+    .quiz-option:has(input:checked) { border-color: var(--primary); background: var(--primary-light); }
+
+    /* ---------- Ethics & footer ---------- */
+    .ethics-box {
+      background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text);
+      border-radius: var(--radius-md); padding: 18px 20px;
+      font-size: 14px; line-height: 1.65;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .ethics-icon {
+      width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px;
+      border-radius: 50%; background: #f59e0b; color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 12px;
+    }
+
+    footer {
+      text-align: center; padding: 24px;
+      font-size: 13px; line-height: 1.7; color: var(--text-muted);
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
 
     /* ---------- Tablet ---------- */
     @media (max-width: 900px) {
@@ -269,41 +350,44 @@
     }
 
     /* ---------- Mobile ---------- */
-    @media (max-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 640px) {
       body { font-size: 14.5px; }
-      .container { padding: 0 var(--space-4); }
-      main { padding: var(--space-4) 0 var(--space-5); }
-      .tab-panel { gap: var(--space-4); }
-      .card { padding: 18px var(--space-4); border-radius: 14px; }
+      .header-top { padding: 10px 16px 8px; gap: 10px; }
+      .brand { gap: 10px; }
+      .brand-icon { width: 36px; height: 36px; font-size: 14px; border-radius: 10px; }
+      .brand-title { font-size: 15px; }
+      .brand-sub { display: none; }
+      .portfolio-pill { padding: 6px 10px; gap: 8px; }
+      .portfolio-pill > span:first-child { display: none; }
+      .portfolio-bar { width: 64px; }
+      nav { padding: 0 12px; }
+      .nav-link { padding: 10px 12px; font-size: 12.5px; }
 
-      .header-top { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 0 10px; }
-      .brand-logo { width: 38px; height: 38px; font-size: 15px; border-radius: 10px; }
-      .brand-title h1 { font-size: 16px; }
-      .brand-title p { font-size: 12px; }
-      .portfolio-widget { min-width: 0; width: 100%; padding: 7px 12px; }
-      .nav-tabs { padding-bottom: 10px; }
-      .nav-btn { font-size: 13px; padding: 7px 12px; }
+      main { padding: 16px 16px 40px; gap: 16px; }
+      .card { padding: 20px 16px; border-radius: 14px; }
+      .card h2 { font-size: 19px; }
+      .card-header { margin-bottom: 16px; }
 
-      .hero-subtitle { font-size: 14.5px; }
-      .hero-desc { font-size: 14px; margin-bottom: var(--space-4); }
-      .hero-actions { flex-direction: column; gap: 10px; margin-bottom: var(--space-4); }
-      .hero-actions button { width: 100%; padding: 12px 16px; }
-      .stats-grid { gap: 10px; padding-top: var(--space-4); }
-      .stat-box { padding: 10px 12px; }
+      .hero { padding: 24px 18px; border-radius: 16px; }
+      .hero-subtitle { font-size: 15px; }
+      .hero-desc { font-size: 14px; margin-bottom: 20px; }
+      .hero-actions { flex-direction: column; gap: 10px; margin-bottom: 22px; }
+      .hero-actions .btn { width: 100%; padding: 13px 16px; }
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 11px 12px; }
+      .stat-value { font-size: 15px; }
 
-      .stages-grid { grid-template-columns: 1fr; gap: 12px; }
-      .stage-card { padding: var(--space-4); }
-      .section-title { font-size: 17px; }
+      .dev-box { flex-direction: column; align-items: stretch; }
+      .dev-box .btn { width: 100%; }
+      .dev-info { align-items: flex-start; }
+      .avatar { width: 46px; height: 46px; font-size: 16px; }
 
-      .module-placeholder { padding: var(--space-4); }
-      .module-actions { flex-direction: column; }
-      .module-actions button { width: 100%; }
-      .ethics-banner { padding: 14px; font-size: 13px; }
-      .toast { bottom: 16px; }
+      .cpmk-item { padding: 14px; gap: 12px; font-size: 14px; }
+      .box-soft { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .tabs-bar .tab-btn { flex: 1 1 100%; text-align: center; }
+      #genai-assistant .btn, #evaluasi-rubrik .btn, #refleksi-portofolio .btn, #caseDiagnosisForm .btn { width: 100%; }
+      .ethics-box { padding: 14px; font-size: 13.5px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -312,456 +396,961 @@
   </style>
 </head>
 <body>
-
   <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-logo" aria-hidden="true">VW</div>
-          <div class="brand-title">
-            <h1>Virtual Workplace Lab</h1>
-            <p>Lab Digital Psikologi Industri &amp; Organisasi</p>
-          </div>
+    <div class="header-top">
+      <a href="#beranda" class="brand">
+        <div class="brand-icon">VW</div>
+        <div>
+          <div class="brand-title">Virtual Workplace Lab</div>
+          <div class="brand-sub">Lab Digital Psikologi Industri &amp; Organisasi</div>
         </div>
+      </a>
 
-        <div class="portfolio-widget" aria-label="Kelengkapan portofolio">
-          <div class="portfolio-meta">
-            <span>KELENGKAPAN PORTOFOLIO</span>
-            <span id="portfolio-percent">0%</span>
-          </div>
-          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="portfolio-bar">
-            <div class="progress-fill" id="portfolio-fill"></div>
-          </div>
+      <div class="portfolio-pill" aria-label="Kelengkapan Portofolio">
+        <span>KELENGKAPAN PORTOFOLIO</span>
+        <div class="portfolio-bar">
+          <span id="portfolioProgressFill"></span>
         </div>
+        <strong id="portfolioProgressText">0%</strong>
       </div>
+    </div>
 
-      <div class="nav-wrap">
-        <nav class="nav-tabs" id="nav-tabs" aria-label="Navigasi utama">
-          <button class="nav-btn active" data-tab="beranda">Beranda</button>
-          <button class="nav-btn" data-tab="learning">Learning Center</button>
-          <button class="nav-btn" data-tab="case">Case Laboratory</button>
-          <button class="nav-btn" data-tab="arvr">AR &amp; VR Simulation</button>
-          <button class="nav-btn" data-tab="genai">GenAI Assistant</button>
-          <button class="nav-btn" data-tab="evaluasi">Evaluasi &amp; Rubrik</button>
-          <button class="nav-btn" data-tab="refleksi">Refleksi &amp; Portofolio</button>
-          <button class="nav-btn" data-tab="referensi">Referensi</button>
-        </nav>
-      </div>
+    <div class="nav-wrap">
+      <nav aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#learning-center" class="nav-link">Learning Center</a>
+        <a href="#case-laboratory" class="nav-link">Case Laboratory</a>
+        <a href="#ar-vr-simulation" class="nav-link">AR &amp; VR Simulation</a>
+        <a href="#genai-assistant" class="nav-link">GenAI Assistant</a>
+        <a href="#evaluasi-rubrik" class="nav-link">Evaluasi &amp; Rubrik</a>
+        <a href="#refleksi-portofolio" class="nav-link">Refleksi &amp; Portofolio</a>
+        <a href="#referensi" class="nav-link">Referensi</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="beranda">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="badge">Interactive Learning Simulation</span>
+        <span>•</span>
+        <span>Untuk Praktisi, Akademisi &amp; Umum</span>
+      </div>
 
-    <!-- TAB 1: BERANDA -->
-    <section class="tab-panel active" id="tab-beranda">
+      <h1>Virtual Workplace Lab</h1>
+      <div class="hero-subtitle">Media Pembelajaran Inovatif Psikologi Industri dan Organisasi</div>
+      <div class="hero-focus">
+        <strong>Fokus Materi:</strong> Motivasi Kerja, Dinamika Peran &amp; Produktivitas Organisasi
+      </div>
 
-      <div class="card hero">
-        <div class="badge-pill">Interactive Learning Simulation • Untuk Praktisi, Akademisi &amp; Umum</div>
-        <h2>Virtual Workplace Lab</h2>
-        <div class="hero-subtitle">Media Pembelajaran Inovatif Psikologi Industri dan Organisasi</div>
-        <p class="hero-desc">
-          <strong>Fokus Materi:</strong> Motivasi Kerja, Dinamika Peran &amp; Produktivitas Organisasi.
-          Ruang pembelajaran simulatif <em>Virtual Workplace Lab</em> yang dirancang untuk mahasiswa, praktisi, maupun masyarakat umum dalam memahami motivasi kerja, produktivitas, dinamika peran di lingkungan sipil dan militer (skenario fiktif), simulasi AR/VR, latihan roleplay &amp; prompt tutor GenAI, evaluasi, serta refleksi diri.
+      <p class="hero-desc">
+        Ruang pembelajaran simulatif <strong>Virtual Workplace Lab</strong> yang dirancang untuk mahasiswa,
+        praktisi, maupun masyarakat umum dalam memahami motivasi kerja, produktivitas, dinamika peran di
+        lingkungan sipil dan militer (skenario fiktif), simulasi AR/VR, latihan roleplay &amp; prompt tutor
+        GenAI, evaluasi, serta refleksi diri.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#learning-center" class="btn btn-primary">Mulai Belajar Sekarang</a>
+        <a href="#case-laboratory" class="btn btn-secondary">Buka Case Laboratory</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Pengguna Aktif</div>
+          <div class="stat-value" id="activeUserDisplay">Pengguna Umum</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Progres Portofolio</div>
+          <div class="stat-value" id="statPortfolio">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Skor Kuis</div>
+          <div class="stat-value" id="statQuizScore">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Konteks Simulasi</div>
+          <div class="stat-value">Sipil &amp; Militer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Identitas Pengguna -->
+    <section class="card" id="identitas">
+      <div class="card-header">
+        <div>
+          <h2>Identitas Pengguna (Opsional)</h2>
+          <p class="card-sub">
+            Boleh dikosongkan. Jika diisi, informasi ini akan tersimpan otomatis di peramban dan muncul
+            pada ekspor ringkasan portofolio.
+          </p>
+        </div>
+        <span class="pill-muted" id="identityStatusBadge">Opsional • Belum diisi</span>
+      </div>
+
+      <form class="form-grid" id="identityForm">
+        <div class="form-group">
+          <label for="namaInisial">Nama / Inisial</label>
+          <input
+            type="text"
+            id="namaInisial"
+            name="namaInisial"
+            placeholder="Contoh: Rina atau R.A."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="statusPengguna">Status</label>
+          <select id="statusPengguna" name="statusPengguna">
+            <option value="">-- Pilih (Opsional) --</option>
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Umum">Umum</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="instansiUnit">Instansi / Unit</label>
+          <input
+            type="text"
+            id="instansiUnit"
+            name="instansiUnit"
+            placeholder="Contoh: Univ. / Divisi / Komunitas"
+          />
+        </div>
+      </form>
+
+      <div class="save-status" id="saveStatus">Menunggu input identitas...</div>
+    </section>
+
+    <!-- Pengembang Aplikasi -->
+    <section class="card" id="pengembang">
+      <div class="dev-box">
+        <div class="dev-info">
+          <div class="avatar">UT</div>
+          <div>
+            <div class="eyebrow">Pengembang Aplikasi</div>
+            <h2>Ulfah Trijayanti, M.Psi., Psikolog</h2>
+            <p class="card-sub">
+              Perancang konsep, skenario simulasi, dan materi edukatif <strong>Virtual Workplace Lab</strong>
+              di bidang Psikologi Industri dan Organisasi.
+            </p>
+          </div>
+        </div>
+        <a href="#referensi" class="btn btn-outline">Lihat Referensi &amp; Hak Cipta</a>
+      </div>
+    </section>
+
+    <!-- CPMK -->
+    <section class="card" id="cpmk">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Capaian Pembelajaran (CPMK)</div>
+          <h2>Target Kompetensi Pembelajaran</h2>
+        </div>
+      </div>
+
+      <div class="cpmk-list">
+        <div class="cpmk-item">
+          <div class="cpmk-num">1</div>
+          <div>
+            <span class="cpmk-code">CPMK 1:</span> Menjelaskan konsep motivasi kerja, produktivitas,
+            perilaku ekstra-peran (OCB), serta faktor-faktor determinannya berdasarkan teori Psikologi
+            Industri dan Organisasi.
+          </div>
+        </div>
+
+        <div class="cpmk-item">
+          <div class="cpmk-num">2</div>
+          <div>
+            <span class="cpmk-code">CPMK 2:</span> Menganalisis masalah motivasi, dinamika peran, dan
+            penurunan produktivitas pada berbagai situasi kerja menggunakan teori yang tepat.
+          </div>
+        </div>
+
+        <div class="cpmk-item">
+          <div class="cpmk-num">3</div>
+          <div>
+            <span class="cpmk-code">CPMK 3:</span> Menyusun rencana perbaikan kerja yang sesuai dengan
+            budaya organisasi (sipil atau militer) serta mengikuti etika profesi psikologi.
+          </div>
+        </div>
+      </div>
+    </section><!-- Alur Belajar -->
+    <section class="card" id="alur-belajar">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Alur Belajar Terstruktur</div>
+          <h2>4 Tahap Eksplorasi Laboratorium</h2>
+        </div>
+      </div>
+
+      <div class="stages-grid">
+        <a class="stage-card" href="#learning-center">
+          <div class="stage-tag">TAHAP 1 • TEORI</div>
+          <h3>Learning Center</h3>
+          <p>Pelajari motivasi, produktivitas, OCB, dan etika intervensi lengkap dengan contoh kerja.</p>
+        </a>
+
+        <a class="stage-card" href="#case-laboratory">
+          <div class="stage-tag">TAHAP 2 • DIAGNOSIS</div>
+          <h3>Case Laboratory</h3>
+          <p>Diagnosis kasus organisasi sipil dan satuan militer fiktif secara sistematis.</p>
+        </a>
+
+        <a class="stage-card" href="#ar-vr-simulation">
+          <div class="stage-tag">TAHAP 3 • SIMULASI</div>
+          <h3>AR, VR &amp; GenAI</h3>
+          <p>Eksplorasi konsep AR, keputusan VR, serta latihan roleplay &amp; prompt tutor GenAI.</p>
+        </a>
+
+        <a class="stage-card" href="#evaluasi-rubrik">
+          <div class="stage-tag">TAHAP 4 • EVALUASI</div>
+          <h3>Kuis, Rubrik &amp; Refleksi</h3>
+          <p>Uji pemahaman, nilai mandiri dengan rubrik, tulis refleksi, dan unduh ringkasan.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Tahap 1: Learning Center -->
+    <section class="card" id="learning-center">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Tahap 1 • Teori &amp; Konsep</div>
+          <h2>Learning Center</h2>
+          <p class="card-sub">
+            Pelajari motivasi kerja, produktivitas, perilaku ekstra-peran (OCB), dinamika peran, dan
+            etika intervensi lengkap dengan contoh nyata di tempat kerja.
+          </p>
+        </div>
+        <span class="pill-muted">Tahap 1 dari 4</span>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="Topik Learning Center">
+        <button type="button" class="tab-btn active" data-lc-tab="motivasi">Motivasi Kerja</button>
+        <button type="button" class="tab-btn" data-lc-tab="produktivitas-ocb">Produktivitas &amp; OCB</button>
+        <button type="button" class="tab-btn" data-lc-tab="dinamika-peran">Dinamika Peran</button>
+        <button type="button" class="tab-btn" data-lc-tab="etika">Etika Intervensi</button>
+      </div>
+
+      <div class="box-soft" id="learningCenterContent">
+        <h3>Motivasi Kerja (Intrinsik, Ekstrinsik &amp; Expectancy / Goal-Setting)</h3>
+        <p class="card-sub">
+          Motivasi kerja mendorong arah, intensitas, dan ketekunan perilaku karyawan. Dalam organisasi
+          sipil maupun satuan terstruktur, motivasi dipengaruhi oleh kejelasan tujuan (<em>goal clarity</em>),
+          harapan keberhasilan (<em>expectancy</em>), otonomi, serta pengakuan yang adil.
         </p>
+        <p class="card-sub">
+          <strong>Contoh di Tempat Kerja:</strong> Tim analis data yang diberi target mingguan jelas serta
+          umpan balik teknis rutin menunjukkan ketekunan lebih tinggi dibanding tim yang hanya ditekan
+          lewat insentif jangka pendek tanpa kejelasan arah kerja.
+        </p>
+      </div>
+    </section>
 
-        <div class="hero-actions">
-          <button class="btn-primary" onclick="switchTab('learning')">Mulai Belajar Sekarang</button>
-          <button class="btn-secondary" onclick="switchTab('case')">Buka Case Laboratory</button>
+    <!-- Tahap 2: Case Laboratory -->
+    <section class="card" id="case-laboratory">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Tahap 2 • Diagnosis Kasus</div>
+          <h2>Case Laboratory (Sipil &amp; Militer Fiktif)</h2>
+          <p class="card-sub">
+            Analisis penurunan produktivitas, ketegangan peran, dan dinamika tim pada skenario fiktif
+            organisasi sipil dan militer secara sistematis.
+          </p>
         </div>
+        <span class="pill-muted">Tahap 2 dari 4</span>
+      </div>
 
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-label">Pengguna Aktif</div>
-            <div class="stat-value" id="stat-user">Pengguna Umum</div>
+      <div class="tabs-bar" role="tablist" aria-label="Pilih Kasus">
+        <button type="button" class="tab-btn active" data-case="sipil">Kasus Sipil: Divisi Operasional</button>
+        <button type="button" class="tab-btn" data-case="militer">Kasus Militer (Fiktif): Detasemen Logistik</button>
+      </div>
+
+      <div class="box-soft" id="caseDetailBox">
+        <h3>Skenario Fiktif: Divisi Operasional Perusahaan Jasa</h3>
+        <p class="card-sub">
+          Setelah restrukturisasi sistem pelaporan, koordinator lapangan menerima instruksi paralel dari
+          manajer proyek dan kepala divisi teknis dengan tenggat waktu yang saling bertabrakan. Akibatnya,
+          keterlambatan laporan meningkat dan perilaku saling membantu antaranggota (OCB) menurun.
+        </p>
+      </div>
+
+      <form id="caseDiagnosisForm" style="margin-top: 16px;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="caseRootCause">Akar Masalah Utama (Teori PIO)</label>
+            <select id="caseRootCause">
+              <option value="Role Conflict & Role Ambiguity">Role Conflict &amp; Role Ambiguity</option>
+              <option value="Low Expectancy & Goal Clarity">Low Expectancy &amp; Goal Clarity</option>
+              <option value="Menurunnya OCB & Tekanan Beban Kerja">Menurunnya OCB &amp; Tekanan Beban Kerja</option>
+            </select>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Progres Portofolio</div>
-            <div class="stat-value" id="stat-progress">0%</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Skor Kuis</div>
-            <div class="stat-value" id="stat-score">-</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Konteks Simulasi</div>
-            <div class="stat-value">Sipil &amp; Militer</div>
+          <div class="form-group">
+            <label for="caseActionPlan">Rencana Intervensi Awal</label>
+            <input
+              type="text"
+              id="caseActionPlan"
+              placeholder="Contoh: Klarifikasi rantai pelaporan dan penyelarasan prioritas"
+            />
           </div>
         </div>
+        <div style="margin-top: 14px;">
+          <button type="submit" class="btn btn-accent">Simpan Diagnosis Kasus</button>
+        </div>
+      </form>
+
+      <div class="feedback-box" id="caseFeedback"></div>
+    </section>
+
+    <!-- Tahap 3A: AR & VR Simulation -->
+    <section class="card" id="ar-vr-simulation">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Tahap 3A • Simulasi Imersif</div>
+          <h2>AR &amp; VR Simulation</h2>
+          <p class="card-sub">
+            Eksplorasi dukungan <em>Augmented Reality (AR)</em> di lapangan dan pengambilan keputusan
+            dalam situasi bertekanan tinggi berbasis <em>Virtual Reality (VR)</em>.
+          </p>
+        </div>
+        <span class="pill-muted">Simulasi Keputusan</span>
       </div>
 
       <div class="grid-2">
-        <div class="card">
-          <div class="section-eyebrow">Identitas Pengguna (Opsional)</div>
-          <h3 class="section-title">Profil Peserta Lab</h3>
-          <p class="section-note" id="identity-status">
-            Opsional • Belum diisi. Informasi tersimpan otomatis di peramban untuk ekspor portofolio.
+        <div class="box-soft">
+          <h3>AR Field Aid (Bantuan Kontekstual)</h3>
+          <p class="card-sub">
+            Overlay panduan prosedur kerja dan daftar periksa prioritas secara real-time membantu
+            mengurangi kesalahan prosedural saat beban tugas meningkat.
+          </p>
+        </div>
+
+        <div class="box-soft">
+          <h3>VR Decision Scenario (Respons Tekanan Waktu)</h3>
+          <p class="card-sub">
+            Pilih respons kepemimpinan saat dua tugas mendesak muncul bersamaan di tengah keterbatasan
+            sumber daya:
+          </p>
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="vrChoice">Keputusan Simulasi VR</label>
+            <select id="vrChoice">
+              <option value="">-- Pilih Respons --</option>
+              <option value="prioritas">Menetapkan prioritas eksplisit &amp; mengomunikasikan batas waktu</option>
+              <option value="menumpuk">Menugaskan semua tugas sekaligus tanpa urutan prioritas</option>
+              <option value="menghindar">Menunda koordinasi hingga tenggat waktu mendekat</option>
+            </select>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="button" class="btn btn-outline" id="evaluateVrBtn">Evaluasi Keputusan VR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback-box" id="vrFeedback"></div>
+    </section>
+
+    <!-- Tahap 3B: GenAI Assistant -->
+    <section class="card" id="genai-assistant">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Tahap 3B • Latihan Prompt &amp; Roleplay</div>
+          <h2>GenAI Assistant (Prompt Tutor &amp; Roleplay)</h2>
+          <p class="card-sub">
+            Susun prompt terstruktur untuk berlatih roleplay umpan balik kinerja, mediasi konflik peran,
+            atau coaching motivasi dengan asisten AI.
+          </p>
+        </div>
+        <span class="pill-muted">Prompt Builder</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="genaiRole">Mode Latihan</label>
+          <select id="genaiRole">
+            <option value="Roleplay Umpan Balik Kinerja">Roleplay Umpan Balik Kinerja</option>
+            <option value="Simulasi Penyelesaian Konflik Peran">Simulasi Penyelesaian Konflik Peran</option>
+            <option value="Tutor Analisis Teori Motivasi">Tutor Analisis Teori Motivasi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="genaiContext">Konteks Singkat Situasi</label>
+          <input
+            type="text"
+            id="genaiContext"
+            placeholder="Contoh: Anggota tim mengalami penurunan inisiatif setelah perubahan SOP"
+          />
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-accent" id="generatePromptBtn">Buat &amp; Simpan Prompt</button>
+        <button type="button" class="btn btn-outline" id="copyPromptBtn">Salin Prompt</button>
+      </div>
+
+      <div class="box-soft" style="margin-top: 14px;">
+        <label for="generatedPromptOutput">Prompt Siap Pakai</label>
+        <textarea
+          id="generatedPromptOutput"
+          readonly
+          style="margin-top: 8px; background: #ffffff;"
+        >Berperanlah sebagai fasilitator Psikologi Industri dan Organisasi. Bantu saya berlatih dalam mode "Roleplay Umpan Balik Kinerja" untuk situasi: anggota tim mengalami penurunan inisiatif setelah perubahan SOP. Berikan umpan balik yang empatik, berbasis bukti perilaku, dan menjaga etika.</textarea>
+      </div>
+
+      <div class="feedback-box" id="genaiFeedback"></div>
+    </section><!-- Tahap 4A: Evaluasi & Rubrik -->
+    <section class="card" id="evaluasi-rubrik">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Tahap 4A • Pengukuran Pemahaman</div>
+          <h2>Evaluasi &amp; Rubrik Penilaian Mandiri</h2>
+          <p class="card-sub">
+            Jawab kuis singkat dan nilai kesiapan analisis Anda menggunakan rubrik kompetensi
+            Psikologi Industri dan Organisasi.
+          </p>
+        </div>
+        <span class="pill-muted">Tahap 4 dari 4</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box-soft">
+          <h3>Kuis Singkat Motivasi &amp; Dinamika Peran</h3>
+          <p class="card-sub">
+            <strong>Soal:</strong> Seorang koordinator menerima perintah bertolak belakang dari dua atasan
+            sekaligus sehingga target harian terhambat. Kondisi ini paling tepat menggambarkan...
           </p>
 
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="input-nama">Nama / Inisial</label>
-              <input type="text" id="input-nama" placeholder="Contoh: Rina atau R.A." autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label for="input-status">Status</label>
-              <select id="input-status">
-                <option value="">-- Pilih (Opsional) --</option>
-                <option value="Mahasiswa">Mahasiswa</option>
-                <option value="Umum">Umum</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="input-instansi">Instansi / Unit</label>
-              <input type="text" id="input-instansi" placeholder="Contoh: Univ. / Divisi" autocomplete="off" />
-            </div>
+          <label class="quiz-option">
+            <input type="radio" name="quizAns" value="a" />
+            <span><strong>A.</strong> <em>Role conflict</em> (konflik peran akibat tuntutan peran yang saling bertentangan)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="quizAns" value="b" />
+            <span><strong>B.</strong> <em>Psychological contract fulfillment</em> secara penuh</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="quizAns" value="c" />
+            <span><strong>C.</strong> Kelebihan otonomi kerja tanpa batas</span>
+          </label>
+
+          <div style="margin-top: 12px;">
+            <button type="button" class="btn btn-accent" id="submitQuizBtn">Kirim Jawaban Kuis</button>
           </div>
+          <div class="feedback-box" id="quizFeedback"></div>
         </div>
 
-        <div class="card">
-          <div class="dev-profile">
-            <div>
-              <div class="section-eyebrow">Pengembang Aplikasi</div>
-              <div class="dev-header">
-                <div class="avatar-circle" aria-hidden="true">UT</div>
-                <div>
-                  <h3 class="dev-name">Ulfah Trijayanti, M.Psi., Psikolog</h3>
-                  <p class="dev-role">Psikologi Industri &amp; Organisasi</p>
-                </div>
-              </div>
-              <p class="section-note" style="margin-bottom:0;">
-                Perancang konsep, skenario simulasi, dan materi edukatif <em>Virtual Workplace Lab</em> di bidang Psikologi Industri dan Organisasi.
-              </p>
-            </div>
-            <button class="btn-secondary" style="width: 100%;" onclick="switchTab('referensi')">
-              Lihat Referensi &amp; Hak Cipta
-            </button>
+        <div class="box-soft">
+          <h3>Rubrik Penilaian Mandiri</h3>
+          <div class="form-group" style="margin-top: 8px;">
+            <label for="rubricScore">Pilih Level Pencapaian Analisis Anda</label>
+            <select id="rubricScore">
+              <option value="">-- Pilih Level Rubrik --</option>
+              <option value="Level 1 (Dasar)">Level 1 (Dasar) — Menyebutkan gejala tanpa mengaitkan teori</option>
+              <option value="Level 2 (Menengah)">Level 2 (Menengah) — Mengaitkan teori motivasi/peran secara umum</option>
+              <option value="Level 3 (Mahir)">Level 3 (Mahir) — Mendiagnosis akar masalah, budaya &amp; etika secara terpadu</option>
+            </select>
           </div>
+          <div style="margin-top: 12px;">
+            <button type="button" class="btn btn-outline" id="saveRubricBtn">Simpan Penilaian Rubrik</button>
+          </div>
+          <div class="feedback-box" id="rubricFeedback"></div>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="section-eyebrow">Capaian Pembelajaran (CPMK)</div>
-        <h3 class="section-title">Target Kompetensi Pembelajaran</h3>
-
-        <div class="cpmk-list">
-          <div class="cpmk-item">
-            <div class="cpmk-num">1</div>
-            <div class="cpmk-text">
-              <strong>CPMK 1:</strong> Menjelaskan konsep motivasi kerja, produktivitas, perilaku ekstra-peran (OCB), serta faktor-faktor determinannya berdasarkan teori Psikologi Industri dan Organisasi.
-            </div>
-          </div>
-          <div class="cpmk-item">
-            <div class="cpmk-num">2</div>
-            <div class="cpmk-text">
-              <strong>CPMK 2:</strong> Menganalisis masalah motivasi, dinamika peran, dan penurunan produktivitas pada berbagai situasi kerja menggunakan teori yang tepat.
-            </div>
-          </div>
-          <div class="cpmk-item">
-            <div class="cpmk-num">3</div>
-            <div class="cpmk-text">
-              <strong>CPMK 3:</strong> Menyusun rencana perbaikan kerja yang sesuai dengan budaya organisasi (sipil atau militer) serta mengikuti etika profesi psikologi.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-eyebrow">Alur Belajar Terstruktur</div>
-        <h3 class="section-title">4 Tahap Eksplorasi Laboratorium</h3>
-
-        <div class="stages-grid">
-          <button class="stage-card" onclick="switchTab('learning')">
-            <div class="stage-tag">TAHAP 1 • TEORI</div>
-            <h4>Learning Center</h4>
-            <p>Pelajari motivasi, produktivitas, OCB, dan etika intervensi lengkap dengan contoh kerja.</p>
-          </button>
-
-          <button class="stage-card" onclick="switchTab('case')">
-            <div class="stage-tag">TAHAP 2 • DIAGNOSIS</div>
-            <h4>Case Laboratory</h4>
-            <p>Diagnosis kasus organisasi sipil dan satuan militer fiktif secara sistematis.</p>
-          </button>
-
-          <button class="stage-card" onclick="switchTab('arvr')">
-            <div class="stage-tag">TAHAP 3 • SIMULASI</div>
-            <h4>AR, VR &amp; GenAI</h4>
-            <p>Eksplorasi konsep AR, keputusan VR, serta latihan roleplay &amp; prompt tutor GenAI.</p>
-          </button>
-
-          <button class="stage-card" onclick="switchTab('evaluasi')">
-            <div class="stage-tag">TAHAP 4 • EVALUASI</div>
-            <h4>Kuis, Rubrik &amp; Refleksi</h4>
-            <p>Uji pemahaman, nilai mandiri dengan rubrik, tulis refleksi, dan unduh ringkasan.</p>
-          </button>
-        </div>
-      </div>
-
-      <div class="ethics-banner" role="note">
-        <div class="ethics-icon" aria-hidden="true">!</div>
+    <!-- Tahap 4B: Refleksi & Portofolio -->
+    <section class="card" id="refleksi-portofolio">
+      <div class="card-header">
         <div>
-          <strong>Catatan Konteks &amp; Etika Simulasi:</strong> Seluruh studi kasus dan skenario pada laboratorium virtual ini bersifat <em>simulasi edukatif dan fiktif</em> untuk tujuan pembelajaran Psikologi Industri dan Organisasi. Skenario militer digunakan semata-mata sebagai konteks perbandingan dinamika peran, rantai komando, dan stres kerja, bukan representasi institusi nyata, serta menjunjung prinsip kerahasiaan, keadilan, dan etika profesi psikologi.
+          <div class="eyebrow">Tahap 4B • Refleksi Diri &amp; Ekspor</div>
+          <h2>Refleksi &amp; Portofolio Belajar</h2>
+          <p class="card-sub">
+            Tuliskan refleksi pembelajaran Anda dan unduh ringkasan portofolio sebagai catatan belajar
+            pribadi atau tugas kuliah/pelatihan.
+          </p>
+        </div>
+        <span class="pill-muted" id="portfolioBadgeDetail">0% Lengkap</span>
+      </div>
+
+      <form id="reflectionForm">
+        <div class="form-group">
+          <label for="reflectionText">Catatan Refleksi Pembelajaran</label>
+          <textarea
+            id="reflectionText"
+            placeholder="Apa wawasan paling penting yang Anda peroleh tentang motivasi kerja, dinamika peran, atau etika intervensi hari ini?"
+          ></textarea>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="submit" class="btn btn-accent">Simpan Refleksi</button>
+          <button type="button" class="btn btn-outline" id="exportPortfolioBtn">Unduh Ringkasan (.txt)</button>
+          <button type="button" class="btn btn-outline" id="resetProgressBtn">Reset Progres</button>
+        </div>
+      </form>
+
+      <div class="feedback-box" id="reflectionFeedback"></div>
+    </section>
+
+    <!-- Referensi & Hak Cipta -->
+    <section class="card" id="referensi">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Referensi &amp; Hak Cipta</div>
+          <h2>Rujukan Konseptual &amp; Kepemilikan Materi</h2>
+          <p class="card-sub">
+            Disusun sebagai media pembelajaran edukatif Psikologi Industri dan Organisasi oleh
+            <strong>Ulfah Trijayanti, M.Psi., Psikolog</strong>.
+          </p>
         </div>
       </div>
 
-    </section>
-
-    <!-- TAB 2: LEARNING -->
-    <section class="tab-panel" id="tab-learning">
-      <div class="card">
-        <div class="module-head">
-          <div>
-            <div class="section-eyebrow">Tahap 1 • Teori</div>
-            <h3 class="section-title" style="margin-bottom:0;">Learning Center</h3>
-          </div>
-          <span class="status-chip">Modul dalam pengembangan</span>
-        </div>
-        <div class="module-placeholder">
-          <p><strong>Modul Teori PIO:</strong> Motivasi Kerja (Herzberg, Self-Determination Theory), Produktivitas Organisasi, Organizational Citizenship Behavior (OCB), dan Kode Etik Psikologi.</p>
-          <div class="module-actions">
-            <button class="btn-primary" onclick="markModuleComplete('learning')">Tandai Modul Selesai (+25% Portofolio)</button>
-            <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CASE -->
-    <section class="tab-panel" id="tab-case">
-      <div class="card">
-        <div class="module-head">
-          <div>
-            <div class="section-eyebrow">Tahap 2 • Diagnosis</div>
-            <h3 class="section-title" style="margin-bottom:0;">Case Laboratory (Sipil &amp; Militer Fiktif)</h3>
-          </div>
-          <span class="status-chip">Modul dalam pengembangan</span>
-        </div>
-        <div class="module-placeholder">
-          <p><strong>Skenario Studi Kasus:</strong> Pilih skenario organisasi sipil (korporasi/layanan publik) atau satuan militer fiktif untuk mendiagnosis konflik peran, beban kerja, dan penurunan motivasi.</p>
-          <div class="module-actions">
-            <button class="btn-primary" onclick="markModuleComplete('case')">Selesaikan Diagnosis Kasus (+25% Portofolio)</button>
-            <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: AR & VR -->
-    <section class="tab-panel" id="tab-arvr">
-      <div class="card">
-        <div class="module-head">
-          <div>
-            <div class="section-eyebrow">Tahap 3 • Simulasi</div>
-            <h3 class="section-title" style="margin-bottom:0;">AR &amp; VR Simulation</h3>
-          </div>
-          <span class="status-chip">Modul dalam pengembangan</span>
-        </div>
-        <div class="module-placeholder">
-          <p><strong>Simulasi Pengambilan Keputusan:</strong> Ruang simulasi interaktif situasi rapat evaluasi kinerja dan rantai komando.</p>
-          <div class="module-actions">
-            <button class="btn-primary" onclick="markModuleComplete('arvr')">Selesaikan Simulasi (+25% Portofolio)</button>
-            <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: GENAI -->
-    <section class="tab-panel" id="tab-genai">
-      <div class="card">
-        <div class="module-head">
-          <div>
-            <div class="section-eyebrow">Tahap 3 • Simulasi</div>
-            <h3 class="section-title" style="margin-bottom:0;">GenAI Assistant &amp; Prompt Tutor</h3>
-          </div>
-          <span class="status-chip">Modul dalam pengembangan</span>
-        </div>
-        <div class="module-placeholder">
-          <p><strong>Latihan Roleplay Konseling &amp; Intervensi:</strong> Gunakan kerangka prompt terstruktur untuk melatih komunikasi intervensi organisasi.</p>
-          <div class="module-actions">
-            <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: EVALUASI -->
-    <section class="tab-panel" id="tab-evaluasi">
-      <div class="card">
-        <div class="module-head">
-          <div>
-            <div class="section-eyebrow">Tahap 4 • Evaluasi</div>
-            <h3 class="section-title" style="margin-bottom:0;">Evaluasi &amp; Rubrik Penilaian</h3>
-          </div>
-          <span class="status-chip">Modul dalam pengembangan</span>
-        </div>
-        <div class="module-placeholder">
-          <p><strong>Kuis Pemahaman &amp; Penilaian Mandiri:</strong> Uji penguasaan CPMK 1–3 menggunakan rubrik terstandar.</p>
-          <div class="module-actions">
-            <button class="btn-primary" onclick="markModuleComplete('evaluasi')">Simulasikan Skor Kuis 90 (+25% Portofolio)</button>
-            <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-          </div>
-          <p class="demo-note">Tombol di atas hanya demo tampilan; kuis dan rubrik lengkap akan ditambahkan pada pengembangan berikutnya.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 7: REFLEKSI -->
-    <section class="tab-panel" id="tab-refleksi">
-      <div class="card">
-        <div class="module-head">
-          <div>
-            <div class="section-eyebrow">Tahap 4 • Dokumentasi</div>
-            <h3 class="section-title" style="margin-bottom:0;">Refleksi &amp; Ekspor Portofolio</h3>
-          </div>
-          <span class="status-chip">Modul dalam pengembangan</span>
-        </div>
-        <div class="module-placeholder">
-          <p>Ringkasan progres belajar dan identitas peserta akan direkap di halaman ini untuk diunduh.</p>
-          <div class="module-actions">
-            <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 8: REFERENSI -->
-    <section class="tab-panel" id="tab-referensi">
-      <div class="card">
-        <div class="section-eyebrow">Pustaka &amp; Lisensi</div>
-        <h3 class="section-title">Referensi &amp; Hak Cipta</h3>
-        <p class="section-note" style="margin-bottom: 0;">
-          Dikembangkan oleh <strong>Ulfah Trijayanti, M.Psi., Psikolog</strong> sebagai media pembelajaran inovatif Psikologi Industri dan Organisasi. Mengacu pada Kode Etik Psikologi Indonesia (HIMPSI) dan literatur standar Organizational Behavior &amp; Industrial Psychology.
+      <div class="box-soft">
+        <p class="card-sub">
+          • <strong>Motivasi &amp; Kinerja:</strong> Locke &amp; Latham (<em>Goal-Setting Theory</em>), Vroom
+          (<em>Expectancy Theory</em>), serta Deci &amp; Ryan (<em>Self-Determination Theory</em>).<br />
+          • <strong>Perilaku Ekstra-Peran &amp; Dinamika Peran:</strong> Organ (<em>Organizational
+          Citizenship Behavior / OCB</em>), Kahn dkk. (<em>Role Conflict &amp; Role Ambiguity</em>).<br />
+          • <strong>Hak Cipta:</strong> © 2026 Ulfah Trijayanti, M.Psi., Psikolog. Seluruh hak cipta
+          dilindungi undang-undang.
         </p>
-        <div class="module-actions">
-          <button class="btn-secondary" onclick="switchTab('beranda')">Kembali ke Beranda</button>
-        </div>
       </div>
     </section>
 
+    <!-- Catatan Konteks & Etika Simulasi -->
+    <section class="ethics-box" role="note">
+      <div class="ethics-icon">!</div>
+      <div>
+        <strong>Catatan Konteks &amp; Etika Simulasi:</strong> Seluruh studi kasus dan skenario pada
+        laboratorium virtual ini bersifat <em>simulasi edukatif dan fiktif</em> untuk tujuan pembelajaran
+        Psikologi Industri dan Organisasi. Skenario militer digunakan semata-mata sebagai konteks
+        perbandingan dinamika peran, rantai komando, dan stres kerja, bukan representasi institusi nyata,
+        serta menjunjung prinsip kerahasiaan, keadilan, dan etika profesi psikologi.
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      Virtual Workplace Lab • Dikembangkan oleh <strong>Ulfah Trijayanti, M.Psi., Psikolog</strong><br />
-      © 2026 Hak cipta dilindungi undang-undang.
-    </div>
+    Virtual Workplace Lab • Dikembangkan oleh <strong>Ulfah Trijayanti, M.Psi., Psikolog</strong><br />
+    © 2026 Hak cipta dilindungi undang-undang.
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    // ----- Navigasi tab -----
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
+    const STORAGE_KEY = "vwl_state_v1";
 
-    function switchTab(tabId) {
-      navButtons.forEach(btn => {
-        const on = btn.dataset.tab === tabId;
-        btn.classList.toggle('active', on);
+    function cloneState(o) {
+      return typeof structuredClone === "function" ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+    }
+
+    // Nada kotak umpan balik: hijau = berhasil, kuning = perlu perhatian
+    function tone(el, warn) {
+      el.classList.toggle("is-warn", Boolean(warn));
+    }
+
+    const defaultState = {
+      identity: { namaInisial: "", statusPengguna: "", instansiUnit: "" },
+      caseDone: false,
+      vrDone: false,
+      genaiDone: false,
+      quizDone: false,
+      quizScoreText: "-",
+      rubricDone: false,
+      rubricLevel: "",
+      reflectionDone: false,
+      reflectionText: ""
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneState(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneState(defaultState),
+          ...parsed,
+          identity: { ...defaultState.identity, ...(parsed.identity || {}) }
+        };
+      } catch (e) {
+        return cloneState(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+      renderAll();
+    }
+
+    function computePortfolioPercent() {
+      const milestones = [
+        state.caseDone,
+        state.vrDone,
+        state.genaiDone,
+        state.quizDone,
+        state.rubricDone,
+        state.reflectionDone
+      ];
+      const completed = milestones.filter(Boolean).length;
+      return Math.round((completed / milestones.length) * 100);
+    }
+
+    function renderAll() {
+      const pct = computePortfolioPercent();
+
+      // Header & Hero stats
+      document.getElementById("portfolioProgressFill").style.width = `${pct}%`;
+      document.getElementById("portfolioProgressText").textContent = `${pct}%`;
+      document.getElementById("statPortfolio").textContent = `${pct}%`;
+      document.getElementById("portfolioBadgeDetail").textContent = `${pct}% Lengkap`;
+      document.getElementById("statQuizScore").textContent = state.quizScoreText || "-";
+
+      // Identitas
+      const { namaInisial, statusPengguna, instansiUnit } = state.identity;
+      const hasName = Boolean(namaInisial && namaInisial.trim());
+      const hasStatus = Boolean(statusPengguna && statusPengguna.trim());
+      const hasInstansi = Boolean(instansiUnit && instansiUnit.trim());
+      const anyFilled = hasName || hasStatus || hasInstansi;
+
+      document.getElementById("identityStatusBadge").textContent = anyFilled
+        ? "Tersimpan otomatis"
+        : "Opsional • Belum diisi";
+
+      document.getElementById("saveStatus").textContent = anyFilled
+        ? `Tersimpan di peramban: ${namaInisial || "Tanpa nama"}${
+            statusPengguna ? " (" + statusPengguna + ")" : ""
+          }${instansiUnit ? " • " + instansiUnit : ""}`
+        : "Menunggu input identitas...";
+
+      document.getElementById("activeUserDisplay").textContent = hasName
+        ? namaInisial.trim()
+        : hasStatus
+        ? `Pengguna ${statusPengguna}`
+        : "Pengguna Umum";
+    }
+
+    // Inisialisasi input dari state
+    const namaInput = document.getElementById("namaInisial");
+    const statusSelect = document.getElementById("statusPengguna");
+    const instansiInput = document.getElementById("instansiUnit");
+    const reflectionInput = document.getElementById("reflectionText");
+
+    namaInput.value = state.identity.namaInisial;
+    statusSelect.value = state.identity.statusPengguna;
+    instansiInput.value = state.identity.instansiUnit;
+    reflectionInput.value = state.reflectionText;
+
+    function handleIdentityChange() {
+      state.identity = {
+        namaInisial: namaInput.value,
+        statusPengguna: statusSelect.value,
+        instansiUnit: instansiInput.value
+      };
+      saveState();
+    }
+
+    [namaInput, statusSelect, instansiInput].forEach((el) => {
+      el.addEventListener("input", handleIdentityChange);
+      el.addEventListener("change", handleIdentityChange);
+    });
+
+    // Learning Center tabs
+    const lcTopics = {
+      motivasi: {
+        title: "Motivasi Kerja (Intrinsik, Ekstrinsik & Expectancy / Goal-Setting)",
+        p1: "Motivasi kerja mendorong arah, intensitas, dan ketekunan perilaku karyawan. Dalam organisasi sipil maupun satuan terstruktur, motivasi dipengaruhi oleh kejelasan tujuan (goal clarity), harapan keberhasilan (expectancy), otonomi, serta pengakuan yang adil.",
+        p2: "Contoh di Tempat Kerja: Tim analis data yang diberi target mingguan jelas serta umpan balik teknis rutin menunjukkan ketekunan lebih tinggi dibanding tim yang hanya ditekan lewat insentif jangka pendek tanpa kejelasan arah kerja."
+      },
+      "produktivitas-ocb": {
+        title: "Produktivitas & Perilaku Ekstra-Peran (OCB)",
+        p1: "Produktivitas mencakup efektivitas pencapaian hasil kerja dan efisiensi penggunaan sumber daya. Sementara itu, Organizational Citizenship Behavior (OCB) merujuk pada perilaku sukarela di luar uraian tugas formal—seperti membantu rekan baru dan menjaga iklim kerja positif.",
+        p2: "Contoh di Tempat Kerja: Saat beban puncak proyek tiba, anggota tim yang memiliki OCB tinggi membantu merapikan dokumentasi tim lain sehingga hambatan lintas unit dapat ditekan."
+      },
+      "dinamika-peran": {
+        title: "Dinamika Peran (Role Conflict & Role Ambiguity)",
+        p1: "Role conflict terjadi ketika tuntutan peran saling bertentangan, sedangkan role ambiguity muncul ketika ekspektasi tugas, wewenang, atau kriteria keberhasilan tidak jelas. Keduanya menurunkan kepuasan kerja dan ketepatan eksekusi.",
+        p2: "Contoh di Tempat Kerja: Staf koordinasi yang menerima prioritas berbeda dari dua kepala unit tanpa aturan eskalasi jelas berisiko mengalami kelelahan peran dan penundaan keputusan."
+      },
+      etika: {
+        title: "Etika Intervensi Organisasi & Psikologi",
+        p1: "Intervensi perilaku dan pengembangan SDM harus menjunjung kerahasiaan data individu, keadilan prosedural, transparansi tujuan, serta penggunaan metode yang proporsional dengan konteks organisasi.",
+        p2: "Contoh di Tempat Kerja: Hasil asesmen atau umpan balik pengembangan tidak digunakan sebagai alat penghukuman sepihak, melainkan sebagai dasar perbaikan sistem kerja dan pembinaan."
+      }
+    };
+
+    document.querySelectorAll("[data-lc-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-lc-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const item = lcTopics[btn.dataset.lcTab];
+        document.getElementById("learningCenterContent").innerHTML = `
+          <h3>${item.title}</h3>
+          <p class="card-sub">${item.p1}</p>
+          <p class="card-sub"><strong>${item.p2.split(":")[0]}:</strong>${item.p2.slice(item.p2.indexOf(":") + 1)}</p>
+        `;
+      });
+    });
+
+    // Case Laboratory tabs & diagnosis
+    const caseScenarios = {
+      sipil: {
+        title: "Skenario Fiktif: Divisi Operasional Perusahaan Jasa",
+        desc: "Setelah restrukturisasi sistem pelaporan, koordinator lapangan menerima instruksi paralel dari manajer proyek dan kepala divisi teknis dengan tenggat waktu yang saling bertabrakan. Akibatnya, keterlambatan laporan meningkat dan perilaku saling membantu antaranggota (OCB) menurun."
+      },
+      militer: {
+        title: "Skenario Fiktif: Detasemen Logistik Lapangan",
+        desc: "Dalam latihan distribusi lintas pos, perubahan jadwal pengiriman mendadak memicu tumpang tindih tanggung jawab antara tim pencatatan inventaris dan tim pengangkutan. Rantai komando menuntut ketepatan tinggi di tengah tekanan waktu."
+      }
+    };
+
+    document.querySelectorAll("[data-case]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-case]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const sc = caseScenarios[btn.dataset.case];
+        document.getElementById("caseDetailBox").innerHTML = `
+          <h3>${sc.title}</h3>
+          <p class="card-sub">${sc.desc}</p>
+        `;
+      });
+    });
+
+    document.getElementById("caseDiagnosisForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rootCause = document.getElementById("caseRootCause").value;
+      const plan = document.getElementById("caseActionPlan").value.trim() || "Penyelarasan peran dan komunikasi rutin";
+      state.caseDone = true;
+      const fb = document.getElementById("caseFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      fb.innerHTML = `<strong>Diagnosis Tersimpan:</strong> Akar masalah <em>${rootCause}</em> dengan rencana awal <em>"${plan}"</em>.`;
+      saveState();
+    });
+
+    // VR Evaluation
+    document.getElementById("evaluateVrBtn").addEventListener("click", () => {
+      const choice = document.getElementById("vrChoice").value;
+      const fb = document.getElementById("vrFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      if (!choice) {
+        tone(fb, true); fb.textContent = "Silakan pilih salah satu respons keputusan VR terlebih dahulu.";
+        return;
+      }
+      state.vrDone = true;
+      if (choice === "prioritas") {
+        fb.innerHTML = "<strong>Respons Efektif:</strong> Menetapkan prioritas eksplisit dan mengomunikasikan batas waktu mengurangi <em>role ambiguity</em> serta menjaga fokus tim saat tekanan meningkat.";
+      } else {
+        tone(fb, true); fb.innerHTML = "<strong>Catatan Simulasi:</strong> Keputusan tersebut berpotensi memperbesar beban kognitif atau konflik peran saat tenggat waktu mendekat. Pertimbangkan kejelasan prioritas dan koordinasi terbuka.";
+      }
+      saveState();
+    });
+
+    // GenAI Prompt Builder
+    function buildPromptText() {
+      const role = document.getElementById("genaiRole").value;
+      const ctx =
+        document.getElementById("genaiContext").value.trim() ||
+        "anggota tim mengalami penurunan inisiatif setelah perubahan SOP";
+      return `Berperanlah sebagai fasilitator Psikologi Industri dan Organisasi. Bantu saya berlatih dalam mode "${role}" untuk situasi: ${ctx}. Berikan umpan balik yang empatik, berbasis bukti perilaku, dan menjaga etika.`;
+    }
+
+    document.getElementById("generatePromptBtn").addEventListener("click", () => {
+      const promptText = buildPromptText();
+      document.getElementById("generatedPromptOutput").value = promptText;
+      state.genaiDone = true;
+      const fb = document.getElementById("genaiFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      fb.innerHTML = "<strong>Prompt Siap &amp; Tercatat:</strong> Progres simulasi GenAI Assistant telah diperbarui.";
+      saveState();
+    });
+
+    document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+      const out = document.getElementById("generatedPromptOutput");
+      out.value = buildPromptText();
+      try {
+        await navigator.clipboard.writeText(out.value);
+      } catch (e) {
+        out.select();
+        document.execCommand("copy");
+      }
+      state.genaiDone = true;
+      const fb = document.getElementById("genaiFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      fb.innerHTML = "<strong>Tersalin:</strong> Prompt berhasil disalin ke clipboard.";
+      saveState();
+    });
+
+    // Quiz & Rubric
+    document.getElementById("submitQuizBtn").addEventListener("click", () => {
+      const selected = document.querySelector('input[name="quizAns"]:checked');
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      if (!selected) {
+        tone(fb, true); fb.textContent = "Pilih salah satu opsi jawaban terlebih dahulu.";
+        return;
+      }
+      state.quizDone = true;
+      if (selected.value === "a") {
+        state.quizScoreText = "100 / 100";
+        fb.innerHTML = "<strong>Tepat!</strong> Menerima dua instruksi yang saling bertentangan secara bersamaan merupakan contoh klasik <em>role conflict</em>.";
+      } else {
+        state.quizScoreText = "50 / 100";
+        tone(fb, true); fb.innerHTML = "<strong>Kurang Tepat:</strong> Instruksi paralel yang saling bertabrakan paling sesuai dengan konsep <em>role conflict</em> (konflik peran).";
+      }
+      saveState();
+    });
+
+    document.getElementById("saveRubricBtn").addEventListener("click", () => {
+      const level = document.getElementById("rubricScore").value;
+      const fb = document.getElementById("rubricFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      if (!level) {
+        tone(fb, true); fb.textContent = "Pilih level rubrik terlebih dahulu.";
+        return;
+      }
+      state.rubricDone = true;
+      state.rubricLevel = level;
+      fb.innerHTML = `<strong>Rubrik Tersimpan:</strong> Anda memilih <em>${level}</em>.`;
+      saveState();
+    });
+
+    // Reflection & Export
+    document.getElementById("reflectionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = reflectionInput.value.trim();
+      const fb = document.getElementById("reflectionFeedback");
+      fb.style.display = "block"; tone(fb, false);
+      if (!text) {
+        tone(fb, true); fb.textContent = "Silakan tulis catatan refleksi terlebih dahulu sebelum menyimpan.";
+        return;
+      }
+      state.reflectionText = text;
+      state.reflectionDone = true;
+      fb.innerHTML = "<strong>Refleksi Tersimpan:</strong> Catatan refleksi Anda telah masuk ke portofolio.";
+      saveState();
+    });
+
+    document.getElementById("exportPortfolioBtn").addEventListener("click", () => {
+      const pct = computePortfolioPercent();
+      const summary = [
+        "RINGKASAN PORTOFOLIO - VIRTUAL WORKPLACE LAB",
+        "==========================================",
+        `Nama / Inisial : ${state.identity.namaInisial || "-"}`,
+        `Status         : ${state.identity.statusPengguna || "-"}`,
+        `Instansi/Unit  : ${state.identity.instansiUnit || "-"}`,
+        `Progres        : ${pct}%`,
+        `Skor Kuis      : ${state.quizScoreText || "-"}`,
+        `Level Rubrik   : ${state.rubricLevel || "-"}`,
+        "",
+        "Catatan Refleksi:",
+        state.reflectionText || "(Belum ada refleksi tersimpan)"
+      ].join("\n");
+
+      const blob = new Blob([summary], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ringkasan-portofolio-virtual-workplace-lab.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const resetBtn = document.getElementById("resetProgressBtn");
+    let resetArmed = false;
+    let resetTimer = null;
+    function disarmReset() {
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      resetBtn.textContent = "Reset Progres";
+      resetBtn.classList.remove("is-danger");
+    }
+
+    resetBtn.addEventListener("click", () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.textContent = "Yakin? Klik lagi untuk menghapus";
+        resetBtn.classList.add("is-danger");
+        resetTimer = setTimeout(disarmReset, 4000);
+        return;
+      }
+      disarmReset();
+      state = cloneState(defaultState);
+      namaInput.value = "";
+      statusSelect.value = "";
+      instansiInput.value = "";
+      reflectionInput.value = "";
+      document.querySelectorAll(".feedback-box").forEach((el) => {
+        el.style.display = "none";
+        el.textContent = "";
+      });
+      saveState();
+    });
+
+    // Active nav highlight
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    // ----- Offset anchor mengikuti tinggi header -----
+    const headerEl = document.querySelector("header");
+    function setHeaderHeight() {
+      document.documentElement.style.setProperty("--header-h", headerEl.offsetHeight + "px");
+    }
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
+
+    // ----- Menu aktif mengikuti posisi scroll -----
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const spyIds = ["learning-center", "case-laboratory", "ar-vr-simulation", "genai-assistant", "evaluasi-rubrik", "refleksi-portofolio", "referensi"];
+    let spyCurrent = "";
+    let spyQueued = false;
+
+    function updateSpy() {
+      spyQueued = false;
+      const offset = headerEl.offsetHeight + 24;
+      let current = "beranda";
+      spyIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) current = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "referensi";
+      if (current === spyCurrent) return;
+      spyCurrent = current;
+      navLinks.forEach((link) => {
+        const on = link.getAttribute("href") === "#" + current;
+        link.classList.toggle("active", on);
         if (on) {
-          btn.setAttribute('aria-current', 'page');
-          btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+          link.setAttribute("aria-current", "true");
+          const bar = link.parentElement;
+          bar.scrollTo({ left: Math.max(0, link.offsetLeft - 24), behavior: "smooth" });
         } else {
-          btn.removeAttribute('aria-current');
+          link.removeAttribute("aria-current");
         }
       });
-      tabPanels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+    }
+    window.addEventListener("scroll", () => {
+      if (!spyQueued) { spyQueued = true; requestAnimationFrame(updateSpy); }
+    }, { passive: true });
+    updateSpy();
+
+    // ----- Aksesibilitas tombol tab -----
+    function syncTabs() {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", b.classList.contains("active") ? "true" : "false");
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    navButtons.forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".tab-btn")) setTimeout(syncTabs, 0);
     });
+    syncTabs();
 
-    // ----- Notifikasi ringan (pengganti alert) -----
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-    }
-
-    // ----- Penyimpanan aman (tidak error jika localStorage diblokir) -----
-    function safeGet(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) { return fallback; }
-    }
-    function safeSet(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-    }
-
-    // ----- Identitas pengguna -----
-    const inputNama = document.getElementById('input-nama');
-    const inputStatus = document.getElementById('input-status');
-    const inputInstansi = document.getElementById('input-instansi');
-    const statUser = document.getElementById('stat-user');
-    const identityStatus = document.getElementById('identity-status');
-
-    function loadIdentity() {
-      const saved = safeGet('vwl_identity', {});
-      if (saved.nama) inputNama.value = saved.nama;
-      if (saved.status) inputStatus.value = saved.status;
-      if (saved.instansi) inputInstansi.value = saved.instansi;
-      updateIdentityDisplay();
-    }
-
-    function saveIdentity() {
-      safeSet('vwl_identity', {
-        nama: inputNama.value.trim(),
-        status: inputStatus.value,
-        instansi: inputInstansi.value.trim()
-      });
-      updateIdentityDisplay();
-    }
-
-    function updateIdentityDisplay() {
-      const nama = inputNama.value.trim();
-      const status = inputStatus.value;
-      if (nama || status) {
-        statUser.textContent = nama || status;
-        identityStatus.textContent = 'Tersimpan otomatis di peramban ✓';
-        identityStatus.style.color = '#15803d';
-      } else {
-        statUser.textContent = 'Pengguna Umum';
-        identityStatus.textContent = 'Opsional • Belum diisi. Informasi tersimpan otomatis di peramban.';
-        identityStatus.style.color = '';
-      }
-    }
-
-    [inputNama, inputStatus, inputInstansi].forEach(el => {
-      el.addEventListener('input', saveIdentity);
-      el.addEventListener('change', saveIdentity);
-    });
-
-    // ----- Progres portofolio -----
-    const completedModules = new Set(safeGet('vwl_progress', []));
-
-    function updateProgressUI() {
-      const percent = Math.min(100, completedModules.size * 25);
-      document.getElementById('portfolio-percent').textContent = percent + '%';
-      document.getElementById('portfolio-fill').style.width = percent + '%';
-      document.getElementById('portfolio-bar').setAttribute('aria-valuenow', String(percent));
-      document.getElementById('stat-progress').textContent = percent + '%';
-      if (completedModules.has('evaluasi')) {
-        document.getElementById('stat-score').textContent = '90 / 100';
-      }
-    }
-
-    function markModuleComplete(moduleKey) {
-      completedModules.add(moduleKey);
-      safeSet('vwl_progress', [...completedModules]);
-      updateProgressUI();
-      showToast('Progres berhasil disimpan ke portofolio.');
-    }
-
-    loadIdentity();
-    updateProgressUI();
+    renderAll();
   </script>
 </body>
 </html>
